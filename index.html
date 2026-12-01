@@ -1326,7 +1326,7 @@ function toggleLegend(){
   <div id="anambroMobileWorkStatus"></div>
   <div id="anambroMobileWorkActions"></div>
 </div>
-<link rel="stylesheet" href="css/anambro-9.css?v=ee9a84a1"><script src="anambro-9.js?v=20261118b"></script><script src="js/anambro-10.js?v=aaad967e"></script><script src="anambro-11.js?v=20261112c"></script><script src="anambro-12.js?v=20261112b"></script><script src="anambro-13.js?v=20261112b"></script><script src="anambro-15.js?v=20261118a"></script><script src="anambro-vertientes.js?v=20261122a"></script>
+<link rel="stylesheet" href="css/anambro-9.css?v=20261201a"><script src="anambro-9.js?v=20261201a"></script><script src="js/anambro-10.js?v=aaad967e"></script><script src="anambro-11.js?v=20261112c"></script><script src="anambro-12.js?v=20261112b"></script><script src="anambro-13.js?v=20261112b"></script><script src="anambro-15.js?v=20261118a"></script><script src="anambro-vertientes.js?v=20261122a"></script>
 <script>
 /* ANAMBRO · Menú «Juegos»: Juego territorial, juegos de clima y juegos de países, cada uno desplegable (2026-11-16) */
 (function(){
@@ -1470,9 +1470,9 @@ function toggleLegend(){
     new MutationObserver(function(){if(!w.classList.contains("hidden")){if(w.classList.contains("anVentPlegada")&&w._anOculta)plegar(w,false);encajar(w)}w._anOculta=w.classList.contains("hidden")}).observe(w,{attributes:true,attributeFilter:["class"]});
     w._anOculta=w.classList.contains("hidden");
   }
-  function buscar(){IDS.forEach(function(id){mejorar(document.getElementById(id))})}
+  function buscar(){IDS.forEach(function(id){mejorar(document.getElementById(id))});document.querySelectorAll(".acfWin").forEach(mejorar)}
   new MutationObserver(buscar).observe(document.body,{childList:true});
-  addEventListener("resize",function(){IDS.forEach(function(id){var w=document.getElementById(id);if(w)encajar(w)})});
+  addEventListener("resize",function(){IDS.forEach(function(id){var w=document.getElementById(id);if(w)encajar(w)});document.querySelectorAll(".acfWin").forEach(encajar)});
   buscar();
 })();
 </script>
