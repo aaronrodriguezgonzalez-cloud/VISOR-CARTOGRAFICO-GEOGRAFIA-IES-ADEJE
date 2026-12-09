@@ -148,6 +148,7 @@
           <li><b>Atlas Eurostat:</b> regiones NUTS 1, 2 y 3 de la UE, la AELC y los países candidatos, con datos oficiales de Eurostat (demografía, economía, trabajo, educación, salud y turismo) y límites GISCO (© EuroGeographics).</li>
            <li><b>Geografía humana:</b> atlas temático mundial con variables demográficas, sociales y económicas, consulta por país, series temporales y leyendas exportables.</li>
           <li><b>🗣️ Lenguas del mundo (nuevo):</b> unas 3.800 lenguas con su área actual y las lenguas de América y Australia antes del contacto europeo (Asher y Moseley · Glottography · Glottolog), familias lingüísticas, «¿Dónde se habla…?» por países (Unicode CLDR) y las variedades del español, con fichas y emisoras de radio para escucharlas.</li>
+          <li><b>Repartimiento de Tenerife:</b> las datas con las que se repartieron tierras y aguas tras la conquista, situadas en el mapa con su resumen, un fragmento del documento y el enlace a la edición del Instituto de Estudios Canarios (Serra Ràfols, 1978; Moreno Fuentes, 1988). Ya está toda la isla, con un gráfico de beneficiarios por origen.</li>
           <li><b>Historia Universal:</b> fronteras políticas históricas por año (Cliopatria) con ficha de cada entidad (quién reina, capital, moneda, escudo y bandera, según Wikidata, y qué pasó ese año, según Wikipedia) y acontecimientos históricos geolocalizados sincronizados con el tiempo.</li>
           <li><b>Mapas políticos y mudos:</b> mundo completo y países de Europa, América del Norte, América del Sur, África, Asia y Oceanía; también regiones/subdivisiones de países concretos.</li>
           <li><b>Juego territorial:</b> los mismos ámbitos continentales y mundial, además de subdivisiones administrativas de países.</li>
@@ -385,6 +386,38 @@
 </div>
 <div class="indigenousMenuLegend"><div><b>Base geométrica</b> · 7 islas, 7 polígonos</div><div><b>Divisiones internas</b> · las crea el editor</div><div><b>Atributos</b> · nombre, tipo y observaciones</div><div><b>Publicación</b> · GeoJSON maestro compartido</div></div>
 <small class="anambroAuthorOnly"><b>Costa:</b> cartografía de Canarias. Las interpretaciones históricas y sus nombres se incorporan mediante edición del usuario.</small>
+</div></details>
+<details class="layerSubcategory" id="datasTenerifeBlock"><summary>📜 Repartimiento de Tenerife</summary>
+<label><input id="datasTenerifeCheck" type="checkbox"/> <b>Datas del repartimiento de Tenerife</b> <small>(toda la isla)</small></label>
+<div class="layerSubBlock">
+<small>Tierras, aguas, solares, cuevas y colmenas repartidas tras la conquista (sobre todo entre 1497 y 1525), según los cinco libros de datas editados por el Instituto de Estudios Canarios; el Libro V incluye además escrituras posteriores (hasta 1612), marcadas como «no es una data». Cada área es una reconstrucción aproximada a partir de los topónimos y linderos del documento; si no se sabe el lugar, se dibuja tenue todo el bando.</small>
+<div class="datasLegend"><small><span style="background:#b4472a"></span>guanches <span style="background:#c98a1c"></span>canarios <span style="background:#7a8f2a"></span>gomeros <span style="background:#8c6bb1"></span>otras islas <span style="background:#1f7a5c"></span>portugueses <span style="background:#2b5fa8"></span>italianos <span style="background:#4f8fb8"></span>otros europeos <span style="background:#7a4f3a"></span>peninsulares <span style="background:#3b3b3b"></span>africanos <span style="background:#7d8b96"></span>no consta <span style="background:#fff1d6;border:1px dashed #d48a00"></span>ubicación con hipótesis</small><br><small>El color es el del primer beneficiario con origen conocido. El origen casi nunca consta: lo que ves son <b>mínimos</b>.</small></div>
+<div class="datasFilters">
+<select id="datasFOrigen"><option value="">Quién: cualquier origen</option></select>
+<select id="datasFCond"><option value="">Cualquier condición</option></select>
+<select id="datasFQue"><option value="">Qué: cualquier bien</option></select>
+<select id="datasFPara"><option value="">Para qué: cualquier uso</option></select>
+<select id="datasFMuni" style="grid-column:1/3"><option value="">Dónde: cualquier municipio</option></select>
+<label><small>Desde</small> <input id="datasFDesde" type="number" min="1496" max="1615" value="1496"/></label>
+<label><small>Hasta</small> <input id="datasFHasta" type="number" min="1496" max="1615" value="1615"/></label>
+</div>
+<label><input id="datasFPalabra" type="checkbox"/> Solo si el documento dice la palabra «guanche»</label>
+<label><input id="datasFHuella" type="checkbox"/> Solo datas con huella guanche (caminos, auchones, nombres…)</label>
+<label><input id="datasFHip" type="checkbox" checked/> Incluir ubicaciones con hipótesis</label>
+<label><input id="datasFSinLugar" type="checkbox"/> Dibujar también las datas sin lugar concreto (toda la isla, muy tenue)</label>
+<div class="row" style="margin-top:4px"><button class="action" id="datasFReset" type="button">Quitar filtros</button><small id="datasCount" style="margin-left:6px"></small></div>
+<small id="datasStatus"></small>
+<details id="datasGrafBlock" open><summary><b>📊 ¿Quién recibe? Beneficiarios por origen</b></summary>
+<div class="datasGrafCtl"><span>Contar:</span><label><input type="radio" name="datasGrafMedida" value="personas" checked/> personas distintas</label><label><input type="radio" name="datasGrafMedida" value="datas"/> datas</label><label><input type="radio" name="datasGrafMedida" value="fanegas"/> fanegas</label><label><input id="datasGrafHip" type="checkbox" checked/> incluir orígenes por hipótesis</label></div>
+<div id="datasChart"><small>Activa la capa para ver el gráfico.</small></div>
+<small>El gráfico responde a los filtros de arriba (salvo «Quién»). Toca una barra para ver ese grupo en el mapa.</small>
+</details>
+<div id="datasList"></div>
+<details id="datasNoDib"></details>
+<div class="anambroAuthorOnly" style="margin-top:8px;border-top:1px solid #ddd;padding-top:6px"><b>✏️ Editor de áreas (modo autor)</b><br>
+<small>Toca un área o una data de la lista y redibuja su área sobre el MTI. Los cambios se guardan en este navegador hasta que exportes el archivo.</small>
+<div class="row" style="margin-top:4px;flex-wrap:wrap;gap:4px"><button class="action" id="datasEdDraw" type="button">Redibujar área</button><button class="action" id="datasEdFinish" type="button">Terminar</button><button class="action" id="datasEdCancel" type="button">Cancelar</button><button class="action" id="datasEdReset" type="button">Restaurar original</button><button class="action" id="datasEdExport" type="button">⬇ Exportar datas-tenerife.json</button></div>
+<small id="datasEdStatus"></small></div>
 </div></details></details>
 </div>
 </details>
@@ -978,6 +1011,7 @@
   <div id="activeSourcesBox" class="activeSourcesBox"></div>
 
   <details open><summary>🇪🇸 Cartografía y datos de España</summary>
+    <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Las datas de Tenerife: E. Serra Ràfols (Libros I a IV de datas originales, 1978) y F. Moreno Fuentes (Libro V de datas originales, 1988).<br><small>ANAMBRO resume cada data con palabras propias, cita un fragmento breve, indica el número de data y la página, y enlaza a la edición digital de la Biblioteca Virtual del IECan, donde puede consultarse el texto completo. Los topónimos actuales proceden del Nomenclátor Geográfico Básico de España (IGN/CNIG). Las áreas son reconstrucciones aproximadas; las identificaciones que no constan en el documento ni en la edición se marcan como hipótesis, con sus evidencias.</small><br><small><b>Superficies orientativas:</b> 1 fanega de tierra de Tenerife = 1.600 brazas cuadradas (Bandini, 1816) ≈ 0,45 ha; 1 cahíz = 12 fanegas ≈ 5,4 ha. Muchas datas usan fanegas «de sembradura», de superficie variable. Véanse M. Lobo Cabrera, <i>Monedas, pesas y medidas en Canarias en el siglo XVI</i> (1989), y J. M. González Rodríguez, «Consideraciones sobre algunas antiguas medidas canarias», <i>Anuario de Estudios Atlánticos</i>, 57 (2011).</small><br><a href="https://hdiecan.org/biblioteca-virtual-iecan/" target="_blank" rel="noopener">Biblioteca Virtual del IECan</a></div>
     <div class="sourceItem sourceOk"><b>IGN / CNIG</b> · MTN, PNOA, IGN Base, NGBE, CartoCiudad, límites, MDT25 y servicios IDEE de elevación.<br><small>ANAMBRO utiliza MDT25 / servicios de elevación IGN-CNIG para altitudes y perfiles en España y Canarias. Licencia de uso compatible con CC BY 4.0; los productos derivados mantienen la atribución al IGN/CNIG y no sugieren respaldo institucional.</small><br><a href="https://www.ign.es/web/politica-datos" target="_blank" rel="noopener">Política de datos IGN</a></div>
     <div class="sourceItem sourceOk"><b>AEMET · Agencia Estatal de Meteorología</b> · valores climatológicos normales 1991–2020 de las estaciones de España y Canarias (AEMET OpenData): temperaturas, precipitación, días de lluvia, insolación y humedad.<br><small>© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma. ANAMBRO solo incluye las estaciones con los 12 meses de temperatura y precipitación calculados por AEMET.</small><br><a href="https://opendata.aemet.es" target="_blank" rel="noopener">AEMET OpenData</a> · <a href="https://www.aemet.es/es/nota_legal" target="_blank" rel="noopener">Nota legal</a></div>
     <div class="sourceItem sourceOk"><b>Cabildo de Tenerife · red agrometeorológica AgroCabildo</b> · datos diarios de temperatura, precipitación y humedad de sus estaciones de Tenerife, con los que ANAMBRO calcula normales provisionales 1991–2020 (solo con los años disponibles dentro del periodo).<br><small>Datos abiertos del Cabildo de Tenerife, CC BY 4.0.</small><br><a href="https://datos.tenerife.es" target="_blank" rel="noopener">datos.tenerife.es</a></div>
@@ -1477,5 +1511,6 @@ function toggleLegend(){
 })();
 </script>
 <script src="anambro-perfil.js?v=20261126a"></script>
+<script src="anambro-datas.js?v=20261209a"></script>
 </body>
 </html>
