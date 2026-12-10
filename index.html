@@ -149,6 +149,7 @@
            <li><b>Geografía humana:</b> atlas temático mundial con variables demográficas, sociales y económicas, consulta por país, series temporales y leyendas exportables.</li>
           <li><b>🗣️ Lenguas del mundo (nuevo):</b> unas 3.800 lenguas con su área actual y las lenguas de América y Australia antes del contacto europeo (Asher y Moseley · Glottography · Glottolog), familias lingüísticas, «¿Dónde se habla…?» por países (Unicode CLDR) y las variedades del español, con fichas y emisoras de radio para escucharlas.</li>
           <li><b>Repartimiento de Tenerife:</b> las datas con las que se repartieron tierras y aguas tras la conquista, situadas en el mapa con su resumen, un fragmento del documento y el enlace a la edición del Instituto de Estudios Canarios (Serra Ràfols, 1978; Moreno Fuentes, 1988). Ya está toda la isla, con un gráfico de beneficiarios por origen.</li>
+          <li><b>Acuerdos del Cabildo de Tenerife:</b> unos 4.200 acuerdos de los siete tomos editados del Cabildo (1497-1549; no se conservan los libros de 1533 a 1538): dehesas, montes, aguas y puertos en el mapa, y en una crónica lo que no tiene lugar (guanches, gomeros, esclavos, piratas y atalayas, epidemias, fiestas, cargos…). Cada uno con resumen, fragmento y cita de la edición del Instituto de Estudios Canarios (Serra Ràfols, De la Rosa, Marrero, Padrón y Rivero, 1949-1998).</li>
           <li><b>Historia Universal:</b> fronteras políticas históricas por año (Cliopatria) con ficha de cada entidad (quién reina, capital, moneda, escudo y bandera, según Wikidata, y qué pasó ese año, según Wikipedia) y acontecimientos históricos geolocalizados sincronizados con el tiempo.</li>
           <li><b>Mapas políticos y mudos:</b> mundo completo y países de Europa, América del Norte, América del Sur, África, Asia y Oceanía; también regiones/subdivisiones de países concretos.</li>
           <li><b>Juego territorial:</b> los mismos ámbitos continentales y mundial, además de subdivisiones administrativas de países.</li>
@@ -398,6 +399,7 @@
 <select id="datasFQue"><option value="">Qué: cualquier bien</option></select>
 <select id="datasFPara"><option value="">Para qué: cualquier uso</option></select>
 <select id="datasFMuni" style="grid-column:1/3"><option value="">Dónde: cualquier municipio</option></select>
+<select id="datasFCamino" style="grid-column:1/3"><option value="">Caminos: no filtrar</option></select>
 <label><small>Desde</small> <input id="datasFDesde" type="number" min="1496" max="1615" value="1496"/></label>
 <label><small>Hasta</small> <input id="datasFHasta" type="number" min="1496" max="1615" value="1615"/></label>
 </div>
@@ -418,6 +420,31 @@
 <small>Toca un área o una data de la lista y redibuja su área sobre el MTI. Los cambios se guardan en este navegador hasta que exportes el archivo.</small>
 <div class="row" style="margin-top:4px;flex-wrap:wrap;gap:4px"><button class="action" id="datasEdDraw" type="button">Redibujar área</button><button class="action" id="datasEdFinish" type="button">Terminar</button><button class="action" id="datasEdCancel" type="button">Cancelar</button><button class="action" id="datasEdReset" type="button">Restaurar original</button><button class="action" id="datasEdExport" type="button">⬇ Exportar datas-tenerife.json</button></div>
 <small id="datasEdStatus"></small></div>
+</div></details>
+<details class="layerSubcategory" id="acuerdosBlock"><summary>🏛️ Acuerdos del Cabildo de Tenerife</summary>
+<label><input id="acuerdosCheck" type="checkbox"/> <b>Acuerdos del Cabildo de Tenerife</b> <small>(tomos I-VII, 1497-1549)</small></label>
+<div class="layerSubBlock">
+<small>El Cabildo se reunía en La Laguna o en Santa Cruz; en el mapa aparecen los <b>lugares de los que hablan</b> sus acuerdos: dehesas y rayas del ganado, montes, aguas, caminos, puertos, mesta… El tamaño del círculo indica cuántos acuerdos citan el lugar y el color, el tema más frecuente. Algunos acuerdos describen límites: con «Ver la zona del acuerdo» se dibuja una reconstrucción aproximada. Lo que no tiene lugar (cargos, epidemias, fiestas, esclavos, piratas…) está en la <b>Crónica</b>, al final del panel.</small>
+<div class="acuerdosLegend"><small><span style="background:#5b8c2a"></span>ganado y dehesas <span style="background:#1f6b3a"></span>montes <span style="background:#1f78b4"></span>aguas <span style="background:#b15928"></span>azúcar <span style="background:#2b5fa8"></span>puertos <span style="background:#8c6d1f"></span>abastos <span style="background:#b4472a"></span>guanches <span style="background:#c0392b"></span>sanidad <span style="background:#6a3d9a"></span>gobierno <span style="background:#7b1f2a"></span>justicia <span style="background:#1b2f5c"></span>defensa y piratería <span style="background:#a65e2e"></span>caminos <span style="background:#3b3b3b"></span>esclavos <span style="background:#d35d9b"></span>fiestas <span style="background:#fff1d6;border:1px dashed #d48a00"></span>ubicación con hipótesis <span style="background:#ddd;border:2px solid #222"></span>■ asunto de la villa (categoría aparte)</small><br><small>Algunos acuerdos no nombran el lugar pero se deduce del contexto («la dehesa», «el puerto», los alzados de Adeje…): la ficha lo marca como <b>deducido del contexto</b>.</small></div>
+<div class="acuerdosFilters">
+<select id="acuerdosFTema"><option value="">Tema: todos</option></select>
+<select id="acuerdosFGente"><option value="">Gentes citadas: cualquiera</option></select>
+<select id="acuerdosFMuni"><option value="">Municipio actual: todos</option></select>
+<input id="acuerdosFQ" type="search" placeholder="Buscar en los acuerdos…"/>
+<label><small>Desde</small> <input id="acuerdosFDesde" type="number" min="1497" max="1549" value="1497"/></label>
+<label><small>Hasta</small> <input id="acuerdosFHasta" type="number" min="1497" max="1549" value="1549"/></label>
+</div>
+<select id="acuerdosFAmbito" style="width:100%;font-size:12px;margin:2px 0"><option value="">Ámbito: todo</option><option value="territorio">Solo el territorio (fuera de la villa)</option><option value="villa">Solo asuntos de la villa de San Cristóbal</option><option value="isla">Solo la crónica (sin lugar concreto)</option></select>
+<select id="acuerdosFTomo" style="width:100%;font-size:12px;margin:2px 0"><option value="">Libros: los siete (1497-1549)</option><option value="1">Tomo I (1497-1507)</option><option value="2">Tomo II (1508-1513)</option><option value="3">Tomo III (1514-1518)</option><option value="4">Tomo IV (1518-1525)</option><option value="5">Tomo V (1525-1533)</option><option value="6">Tomo VI (1538-1544)</option><option value="7">Tomo VII (1545-1549)</option></select>
+<label><input id="acuerdosFHip" type="checkbox" checked/> Incluir lugares con ubicación por hipótesis</label>
+<label><input id="acuerdosFComarcas" type="checkbox" checked/> Dibujar las comarcas (Taoro, Anaga, Güímar…)</label>
+<div class="row"><button class="action" id="acuerdosFReset" type="button">Quitar filtros</button></div>
+<small id="acuerdosCount"></small> <small id="acuerdosStatus"></small><br><small id="acuerdosZonaInfo"></small>
+<details id="acuerdosRecBlock"><summary><b>🧭 Recorrido: los guanches en las actas (1497-1549)</b></summary><div id="acuerdosRec"><small>Un recorrido guiado, paso a paso, por lo que dicen los acuerdos de los guanches: de los esclavos alzados y los bandos de guerra a los vecinos que el escribano todavía llama «guanches». Cada paso muestra en el mapa solo sus acuerdos.</small><br><button type="button" class="action" id="acuerdosRecStart">Empezar el recorrido</button></div></details>
+<details id="acuerdosGrafBlock" open><summary><b>📊 ¿De qué hablaba el Cabildo?</b></summary><div id="acuerdosChart"><small>Activa la capa para ver el gráfico.</small></div></details>
+<div id="acuerdosDetalle" hidden></div>
+<div id="acuerdosList"></div>
+<details id="acuerdosSinLugar"></details>
 </div></details></details>
 </div>
 </details>
@@ -1012,6 +1039,7 @@
 
   <details open><summary>🇪🇸 Cartografía y datos de España</summary>
     <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Las datas de Tenerife: E. Serra Ràfols (Libros I a IV de datas originales, 1978) y F. Moreno Fuentes (Libro V de datas originales, 1988).<br><small>ANAMBRO resume cada data con palabras propias, cita un fragmento breve, indica el número de data y la página, y enlaza a la edición digital de la Biblioteca Virtual del IECan, donde puede consultarse el texto completo. Los topónimos actuales proceden del Nomenclátor Geográfico Básico de España (IGN/CNIG). Las áreas son reconstrucciones aproximadas; las identificaciones que no constan en el documento ni en la edición se marcan como hipótesis, con sus evidencias.</small><br><small><b>Superficies orientativas:</b> 1 fanega de tierra de Tenerife = 1.600 brazas cuadradas (Bandini, 1816) ≈ 0,45 ha; 1 cahíz = 12 fanegas ≈ 5,4 ha. Muchas datas usan fanegas «de sembradura», de superficie variable. Véanse M. Lobo Cabrera, <i>Monedas, pesas y medidas en Canarias en el siglo XVI</i> (1989), y J. M. González Rodríguez, «Consideraciones sobre algunas antiguas medidas canarias», <i>Anuario de Estudios Atlánticos</i>, 57 (2011).</small><br><a href="https://hdiecan.org/biblioteca-virtual-iecan/" target="_blank" rel="noopener">Biblioteca Virtual del IECan</a></div>
+    <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Acuerdos del Cabildo de Tenerife I (1497-1507), edición y estudio de E. Serra Ràfols (Fontes IV, 1949; 2.ª ed., 1996); II (1508-1513), E. Serra Ràfols y L. de la Rosa (Fontes V, 1952; 2.ª ed., 1996); III (1514-1518), E. Serra Ràfols y L. de la Rosa (Fontes XIII, 1965); IV (1518-1525), E. Serra Ràfols y L. de la Rosa (Fontes XVI, 1970); V (1525-1533), L. de la Rosa Olivera y M. Marrero Rodríguez (Fontes XXVI, 1986); VI (1538-1544), M. Marrero, M. Padrón y B. Rivero (Fontes XXXVI, 1998); VII (1545-1549), M. Marrero, M. Padrón y B. Rivero (Fontes XXXVIII, 2000).<br><small>ANAMBRO resume cada acuerdo con palabras propias (en los tomos II a V, sobre el extracto de los editores; en el VI y el VII, sobre la transcripción literal), cita un fragmento breve del acta, indica el número de acuerdo y la página, y sitúa los lugares citados con el Nomenclátor Geográfico Básico de España (IGN/CNIG); las ubicaciones dudosas se marcan como hipótesis.</small></div>
     <div class="sourceItem sourceOk"><b>IGN / CNIG</b> · MTN, PNOA, IGN Base, NGBE, CartoCiudad, límites, MDT25 y servicios IDEE de elevación.<br><small>ANAMBRO utiliza MDT25 / servicios de elevación IGN-CNIG para altitudes y perfiles en España y Canarias. Licencia de uso compatible con CC BY 4.0; los productos derivados mantienen la atribución al IGN/CNIG y no sugieren respaldo institucional.</small><br><a href="https://www.ign.es/web/politica-datos" target="_blank" rel="noopener">Política de datos IGN</a></div>
     <div class="sourceItem sourceOk"><b>AEMET · Agencia Estatal de Meteorología</b> · valores climatológicos normales 1991–2020 de las estaciones de España y Canarias (AEMET OpenData): temperaturas, precipitación, días de lluvia, insolación y humedad.<br><small>© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma. ANAMBRO solo incluye las estaciones con los 12 meses de temperatura y precipitación calculados por AEMET.</small><br><a href="https://opendata.aemet.es" target="_blank" rel="noopener">AEMET OpenData</a> · <a href="https://www.aemet.es/es/nota_legal" target="_blank" rel="noopener">Nota legal</a></div>
     <div class="sourceItem sourceOk"><b>Cabildo de Tenerife · red agrometeorológica AgroCabildo</b> · datos diarios de temperatura, precipitación y humedad de sus estaciones de Tenerife, con los que ANAMBRO calcula normales provisionales 1991–2020 (solo con los años disponibles dentro del periodo).<br><small>Datos abiertos del Cabildo de Tenerife, CC BY 4.0.</small><br><a href="https://datos.tenerife.es" target="_blank" rel="noopener">datos.tenerife.es</a></div>
@@ -1511,6 +1539,7 @@ function toggleLegend(){
 })();
 </script>
 <script src="anambro-perfil.js?v=20261126a"></script>
-<script src="anambro-datas.js?v=20261209a"></script>
+<script src="anambro-datas.js?v=20261210a"></script>
+<script src="anambro-acuerdos.js?v=20261211a"></script>
 </body>
 </html>
