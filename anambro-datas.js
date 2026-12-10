@@ -6,17 +6,19 @@
   if (window.__anambroDatas || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'datas-tenerife.json?v=20261209a';
+  const URL_DATA = 'datas-tenerife.json?v=20261212a';
+  const HT = () => window.AnHist.temas;
+  const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const EDIT_KEY = 'anambroDatasEdits';
   const SOURCE_TXT = 'Datas de Tenerife: E. Serra Ràfols (1978) y F. Moreno Fuentes (1988), Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
 
   let DB = null, byId = new Map(), layer = null, loading = null, selectedId = null, draw = null;
-  const state = { origen: '', condicion: '', que: '', para: '', municipio: '', desde: 1496, hasta: 1615, palabraGuanche: false, huella: false, hipotesis: true, sinLocalizar: false, medida: 'personas', grafHip: true };
+  const state = { bloque: '', sub: '', origen: '', condicion: '', que: '', para: '', municipio: '', camino: '', desde: 1496, hasta: 1615, palabraGuanche: false, huella: false, hipotesis: true, sinLocalizar: false, medida: 'personas', grafHip: true };
 
-  const GRUPOS = ['guanche', 'canario', 'gomero', 'otras islas', 'portugués', 'italiano', 'otro europeo', 'peninsular', 'africano'];
-  const ORIGEN_COLOR = { guanche: '#b4472a', canario: '#c98a1c', gomero: '#7a8f2a', 'otras islas': '#8c6bb1', 'portugués': '#1f7a5c', italiano: '#2b5fa8', 'otro europeo': '#4f8fb8', peninsular: '#7a4f3a', africano: '#3b3b3b' };
+  const GRUPOS = ['guanche', 'canario', 'gomero', 'otras islas', 'portugués', 'italiano', 'otro europeo', 'peninsular', 'berberisco', 'negro'];
+  const ORIGEN_COLOR = { guanche: '#b4472a', canario: '#c98a1c', gomero: '#7a8f2a', 'otras islas': '#8c6bb1', 'portugués': '#1f7a5c', italiano: '#2b5fa8', 'otro europeo': '#4f8fb8', peninsular: '#7a4f3a', berberisco: '#a8773a', negro: '#3b3b3b' };
   const SIN_COLOR = '#7d8b96';
-  const GRUPO_TXT = { guanche: 'Guanches (naturales de Tenerife)', canario: 'Canarios (de Gran Canaria)', gomero: 'Gomeros', 'otras islas': 'De otras islas', 'portugués': 'Portugueses', italiano: 'Italianos', 'otro europeo': 'Otros europeos', peninsular: 'Peninsulares', africano: 'Africanos', 'sin dato': 'No consta' };
+  const GRUPO_TXT = { guanche: 'Guanches (naturales de Tenerife)', canario: 'Canarios (de Gran Canaria)', gomero: 'Gomeros', 'otras islas': 'De otras islas', 'portugués': 'Portugueses', italiano: 'Italianos', 'otro europeo': 'Otros europeos', peninsular: 'Peninsulares', berberisco: 'Berberiscos y moriscos', negro: 'Negros y prietos', 'sin dato': 'No consta' };
   const colorOf = (d) => { const o = (d.ben || []).map((b) => b.origen).find((x) => ORIGEN_COLOR[x]); return ORIGEN_COLOR[o] || SIN_COLOR; };
   const BASE_TXT = { documento: 'lo dice el documento', editor: 'lo indica el editor', ign: 'topónimo vigente (IGN)', hipotesis: 'hipótesis', autor: 'identificación del autor' };
   const year = (d) => (d.fecha ? +d.fecha.slice(0, 4) : null);
@@ -40,10 +42,13 @@
   function passes(d, sinOrigen) {
     const s = state;
     if (!sinOrigen && s.origen && !(d.ben || []).some((b) => (b.origen || 'sin dato') === s.origen)) return false;
+    if (s.bloque && !(d.bloques || []).includes(s.bloque)) return false;
+    if (s.sub && !(d.subtemas || []).includes(s.sub)) return false;
     if (s.condicion && !(d.ben || []).some((b) => (b.condicion || []).includes(s.condicion))) return false;
     if (s.que && !(d.que || []).includes(s.que)) return false;
     if (s.para && !(d.para || []).includes(s.para)) return false;
     if (s.municipio && !(d.municipios || []).includes(s.municipio)) return false;
+    if (s.camino && !(s.camino === '*' ? (d.caminos || []).length : (d.caminos || []).includes(s.camino))) return false;
     const y = year(d);
     if (y && (y < s.desde || y > s.hasta)) return false;
     if (s.palabraGuanche && !mentionsGuancheWord(d)) return false;
@@ -78,6 +83,7 @@
     let h = '<div class="anDtFicha">';
     h += '<div class="anDtHead"><span class="anDtNum">Data ' + esc(f.num) + (f.obra === 'moreno' ? ' · Libro V' : '') + '</span>' + (d.hipotesis ? '<span class="anDtTag anDtHyp">Ubicación con hipótesis</span>' : '') + (d.tipoDoc ? '<span class="anDtTag anDtNoData">' + esc(d.tipoDoc) + ' · no es una data</span>' : '') + (d.geometria.tipo === 'isla' ? '<span class="anDtTag">sin lugar concreto</span>' : '') + '</div>';
     h += '<div class="anDtFecha">📅 ' + esc(d.fechaTxt || 's. f.') + '</div>';
+    if ((d.subtemas || []).length || (d.bloques || []).length) h += '<div class="anDtTemas">' + HT().chipsHTML(d.subtemas, d.bloques) + '</div>';
     h += '<div class="anDtSec"><b>Quién recibe</b><br>' + (d.ben || []).map(benHTML).join('<hr class="anDtHr">') + '</div>';
     h += '<div class="anDtSec"><b>Qué y para qué</b><br>' + esc((d.que || []).join(', ') || '—') + ((d.para || []).length ? ' → ' + esc(d.para.join(', ')) : '');
     if (m) h += '<br><small>Medida: ' + (m.pedida ? 'pide ' + esc(m.pedida) + '; ' : '') + 'se concede ' + esc(m.concedida || '—') + (m.ha ? ' · <b>≈ ' + String(m.ha).replace('.', ',') + ' ha</b> <span title="' + esc(DB.meta.metrologia.nota) + '">(superficie orientativa ⓘ)</span>' : '') + '</small>';
@@ -86,6 +92,7 @@
     h += '<div class="anDtSec"><b>Resumen</b><br>' + esc(d.resumen) + '</div>';
     h += '<blockquote class="anDtFrag">«' + esc(d.frag) + '»</blockquote>';
     h += '<div class="anDtSec"><b>Dónde</b>' + (d.bando ? ' <small>· bando de ' + esc(d.bando) + '</small>' : '') + '<ul class="anDtLug">' + (d.lugares || []).map(lugarHTML).join('') + '</ul>';
+    if ((d.caminos || []).length) h += '<div class="anDtCam">🛤️ <b>Caminos citados:</b> ' + d.caminos.map((c) => c === 'sin nombre' ? 'un camino sin nombre' : (c === 'las Carretas' ? 'camino de las Carretas' : 'camino de ' + esc(c))).join(' · ') + '</div>';
     h += '<small>Área dibujada: ' + esc(d.geometria.tipo === 'isla' ? 'toda la isla (no se sabe dónde)' : d.geometria.tipo) + ' · precisión ' + esc(d.geometria.precision) + (d._editada ? ' · <b>editada</b>' : '') + ' · municipios actuales: ' + esc((d.municipios || []).join(', ')) + '</small></div>';
     if ((d.huella || []).length || (d.paisaje || []).length) h += '<div class="anDtSec"><b>Huella guanche y paisaje</b><br>' + esc([...(d.huella || []), ...(d.paisaje || [])].join(' · ')) + '</div>';
     if ((d.anot || []).length) h += '<div class="anDtSec"><b>Anotaciones posteriores</b><ul>' + d.anot.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul></div>';
@@ -131,8 +138,8 @@
   function goTo(id) {
     if (!DB) { return load().then(() => { initControls(); goTo(id); }); }
     const d = DB.datas.find((x) => x.id === id); if (!d) return;
-    if (!passes(d)) { Object.assign(state, { origen: '', condicion: '', que: '', para: '', municipio: '', palabraGuanche: false, huella: false, hipotesis: true, desde: 1496, hasta: 1615 }); syncControls(); }
-    const ck = $('datasTenerifeCheck'); if (ck && !ck.checked) { ck.checked = true; }
+    if (!passes(d)) { Object.assign(state, { bloque: '', sub: '', origen: '', condicion: '', que: '', para: '', municipio: '', camino: '', palabraGuanche: false, huella: false, hipotesis: true, desde: 1496, hasta: 1615 }); syncControls(); }
+    const ck = $('datasTenerifeCheck'); if (ck && !ck.checked) { ck.checked = true; ck.dispatchEvent(new Event('change')); return new Promise((r) => setTimeout(r, 80)).then(() => goTo(id)); }
     selectedId = id; build();
     layer.eachLayer((l) => {
       if (l.feature && l.feature.properties.id === id) {
@@ -193,6 +200,8 @@
     }
     if (!rows.length) h += '<small>Ningún beneficiario con origen conocido con estos filtros.</small>';
     h += '</div><div class="anDtSinRow"><span class="anDtBarLbl">No consta</span><span class="anDtBarTrack"><span class="anDtSeg" style="width:' + Math.min(100, (sin / max) * 100) + '%;background:#c3c9ce"></span></span><span class="anDtBarVal">' + fmt(sin) + '</span>' + (sin > max ? '<small class="anDtOver">la barra gris no cabe: es ' + fmt(sin / max) + ' veces la mayor</small>' : '') + '</div>';
+    { const T = {}; DB.datas.filter((d) => passes(d)).forEach((d) => (d.bloques || []).concat(d.subtemas || []).forEach((t) => (T[t] = (T[t] || 0) + 1)));
+      h += '<div class="anDtTemasChart"><b>¿Qué se reparte? Temas</b> <small>(los mismos de todas las capas de historia de Canarias; toca uno para filtrar)</small>' + HT().chartHTML(T, state, 'data-dt-bloque', 'data-dt-sub') + '</div>'; }
     h += '<div class="datasLegend"><small><span style="background:#555"></span>lo dice el documento <span style="background:#555;opacity:.55"></span>lo indica el editor <span style="background:#f6d28a;border:1px dashed #d48a00"></span>hipótesis</small></div>';
     h += '<small class="anDtNote">' + n + ' datas con los filtros actuales (sin contar las escrituras posteriores). ' +
       (state.medida === 'personas' ? 'Cada nombre cuenta una vez aunque reciba varias datas; los homónimos pueden juntarse y las entradas colectivas («X y sus hermanos») cuentan como una.' :
@@ -210,8 +219,11 @@
     const s = $(id); if (!s) return;
     s.innerHTML = '<option value="">' + label + '</option>' + values.map((v) => '<option value="' + esc(v) + '">' + esc(GRUPO_TXT[v] || v) + '</option>').join('');
   }
+  let CALL = null;
+  function countsAll() { if (CALL) return CALL; CALL = {}; DB.datas.forEach((d) => (d.bloques || []).concat(d.subtemas || []).forEach((t) => (CALL[t] = (CALL[t] || 0) + 1))); return CALL; }
   function syncControls() {
-    for (const [id, k] of [['datasFOrigen', 'origen'], ['datasFCond', 'condicion'], ['datasFQue', 'que'], ['datasFPara', 'para'], ['datasFMuni', 'municipio']]) if ($(id)) $(id).value = state[k];
+    if (DB) HT().fillSelects($('datasFBloque'), $('datasFSub'), countsAll(), state);
+    for (const [id, k] of [['datasFOrigen', 'origen'], ['datasFCond', 'condicion'], ['datasFQue', 'que'], ['datasFPara', 'para'], ['datasFMuni', 'municipio'], ['datasFCamino', 'camino']]) if ($(id)) $(id).value = state[k];
     if ($('datasFDesde')) $('datasFDesde').value = state.desde;
     if ($('datasFHasta')) $('datasFHasta').value = state.hasta;
     if ($('datasFPalabra')) $('datasFPalabra').checked = state.palabraGuanche;
@@ -227,11 +239,14 @@
     fillSelect('datasFQue', uniq(ds.flatMap((d) => d.que || [])), 'Qué: cualquier bien');
     fillSelect('datasFPara', uniq(ds.flatMap((d) => d.para || [])), 'Para qué: cualquier uso');
     fillSelect('datasFMuni', uniq(ds.flatMap((d) => d.municipios || [])), 'Dónde: cualquier municipio');
+    { const s = $('datasFCamino'); if (s) { const c = {}; ds.forEach((d) => (d.caminos || []).forEach((k) => { c[k] = (c[k] || 0) + 1; })); const ks = Object.keys(c).filter((k) => k !== 'sin nombre').sort((a, b) => c[b] - c[a] || a.localeCompare(b, 'es')); s.innerHTML = '<option value="">Caminos: no filtrar</option><option value="*">Cualquier data que cite un camino (' + ds.filter((d) => (d.caminos || []).length).length + ')</option>' + ks.map((k) => '<option value="' + esc(k) + '">Camino de ' + esc(k === 'las Carretas' ? 'las Carretas' : k) + ' (' + c[k] + ')</option>').join('') + (c['sin nombre'] ? '<option value="sin nombre">Camino sin nombre (' + c['sin nombre'] + ')</option>' : ''); } }
     syncControls();
   }
   function bindControls() {
     const on = (id, ev, fn) => $(id)?.addEventListener(ev, fn);
-    for (const [id, k] of [['datasFOrigen', 'origen'], ['datasFCond', 'condicion'], ['datasFQue', 'que'], ['datasFPara', 'para'], ['datasFMuni', 'municipio']]) on(id, 'change', (e) => { state[k] = e.target.value; build(); });
+    for (const [id, k] of [['datasFOrigen', 'origen'], ['datasFCond', 'condicion'], ['datasFQue', 'que'], ['datasFPara', 'para'], ['datasFMuni', 'municipio'], ['datasFCamino', 'camino']]) on(id, 'change', (e) => { state[k] = e.target.value; build(); });
+    on('datasFBloque', 'change', (e) => { state.bloque = e.target.value; state.sub = ''; syncControls(); build(); });
+    on('datasFSub', 'change', (e) => { state.sub = e.target.value; build(); });
     on('datasFDesde', 'change', (e) => { state.desde = +e.target.value || 1496; build(); });
     on('datasFHasta', 'change', (e) => { state.hasta = +e.target.value || 1615; build(); });
     on('datasFPalabra', 'change', (e) => { state.palabraGuanche = e.target.checked; build(); });
@@ -240,19 +255,23 @@
     on('datasFSinLugar', 'change', (e) => { state.sinLocalizar = e.target.checked; build(); });
     on('datasGrafHip', 'change', (e) => { state.grafHip = e.target.checked; renderChart(); });
     document.querySelectorAll('input[name=datasGrafMedida]').forEach((r) => r.addEventListener('change', (e) => { if (e.target.checked) { state.medida = e.target.value; renderChart(); } }));
-    on('datasFReset', 'click', () => { Object.assign(state, { origen: '', condicion: '', que: '', para: '', municipio: '', palabraGuanche: false, huella: false, hipotesis: true, desde: 1496, hasta: 1615 }); syncControls(); build(); });
+    on('datasFReset', 'click', () => { Object.assign(state, { bloque: '', sub: '', origen: '', condicion: '', que: '', para: '', municipio: '', camino: '', palabraGuanche: false, huella: false, hipotesis: true, desde: 1496, hasta: 1615 }); syncControls(); build(); });
     on('datasTenerifeCheck', 'change', (e) => {
       if (e.target.checked) {
         $('datasStatus').textContent = 'Cargando datas…';
-        load().then(() => { initControls(); build(); renderNoDibujadas(); $('datasStatus').textContent = ''; try { if (!map.getBounds().intersects(L.latLngBounds([27.95, -17], [28.6, -16.1]))) map.fitBounds([[28.0, -16.95], [28.36, -16.6]]); } catch (er) { } })
+        load().then(() => { initControls(); build(); renderNoDibujadas(); $('datasStatus').textContent = ''; if (!(window.AnWin && ['datasBuscar', 'datasGrafico'].some((w) => window.AnWin.isOpen(w)))) W('open', 'datasBuscar'); try { if (!map.getBounds().intersects(L.latLngBounds([27.95, -17], [28.6, -16.1]))) map.fitBounds([[28.0, -16.95], [28.36, -16.6]]); } catch (er) { } })
           .catch((er) => { $('datasStatus').textContent = 'No se pudieron cargar las datas (' + er.message + ').'; e.target.checked = false; });
-      } else if (layer) map.removeLayer(layer);
+      } else { if (layer) map.removeLayer(layer); W('closeGroup', 'datas'); }
     });
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('[data-dt-go]');
       if (b) { e.preventDefault(); load().then(() => { initControls(); goTo(b.dataset.dtGo); }); return; }
       const og = e.target.closest && e.target.closest('[data-dt-origen]');
       if (og) { e.preventDefault(); state.origen = state.origen === og.dataset.dtOrigen ? '' : og.dataset.dtOrigen; syncControls(); build(); return; }
+      const tb = e.target.closest && e.target.closest('[data-dt-bloque]');
+      if (tb) { e.preventDefault(); state.bloque = state.bloque === tb.dataset.dtBloque ? '' : tb.dataset.dtBloque; state.sub = ''; syncControls(); build(); return; }
+      const ts = e.target.closest && e.target.closest('[data-dt-sub]');
+      if (ts) { e.preventDefault(); state.sub = state.sub === ts.dataset.dtSub ? '' : ts.dataset.dtSub; syncControls(); build(); return; }
       const m = e.target.closest && e.target.closest('[data-dt-muni]');
       if (m) { e.preventDefault(); openMunicipio(m.dataset.dtMuni); }
     });
@@ -268,8 +287,7 @@
       const ck = $('datasTenerifeCheck'); if (ck) ck.checked = true;
       build();
       try { if (layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [40, 40], maxZoom: 13 }); } catch (e) { }
-      try { const lp = $('layersPanel'); if (lp && lp.classList.contains('hidden') && typeof togglePanel === 'function') togglePanel('layersPanel'); } catch (e) { }
-      const blk = $('datasTenerifeBlock'); if (blk) { blk.open = true; let p = blk.parentElement; while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; } setTimeout(() => blk.scrollIntoView({ block: 'start', behavior: 'smooth' }), 120); }
+      W('open', 'datasBuscar', { restore: true });
     });
   }
   function injectMuni(box, popup) {
@@ -350,6 +368,7 @@
   /* ---------- estilos ---------- */
   const css = document.createElement('style');
   css.textContent = `
+  .anDtCam{font-size:12px;background:#fbf1e9;border-left:3px solid #a65e2e;padding:3px 6px;margin:4px 0}
   .anDtPopup .leaflet-popup-content{max-height:62vh;overflow:auto;margin:12px 14px}
   .anDtFicha{font-size:13px;line-height:1.38}
   .anDtHead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
@@ -366,12 +385,13 @@
   .anDtMuni{margin-top:7px;padding-top:6px;border-top:1px solid #ddd}
   .datasFilters{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0}
   .datasFilters select,.datasFilters input[type=number]{width:100%;font-size:12px}
-  #datasList{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  #datasList{display:flex;flex-direction:column;gap:2px;margin-top:4px}
   .anDtItem{text-align:left;font-size:12px;border:1px solid #d5dde2;background:#fff;border-radius:6px;padding:3px 6px;cursor:pointer}
   .anDtItem.on{border-color:#17324d;background:#eef4f8}
   .anDtItem span{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
   .anDtNoData{background:#ececec;color:#444;border:1px solid #bbb}
-  #datasChart{margin:8px 0 4px;padding:6px;border:1px solid #d5dde2;border-radius:8px;background:#fbfcfd}
+  #datasChart{margin:0}
+  .anDtTemasChart{margin-top:10px;padding-top:6px;border-top:1px solid #d5dde2} .anDtTemas{margin:2px 0 4px}
   .anDtWarn{font-size:13px;background:#fff6e0;border:2px solid #d48a00;border-radius:6px;padding:5px 7px;margin-bottom:6px;line-height:1.3}
   .anDtBars{display:flex;flex-direction:column;gap:3px}
   .anDtBarRow,.anDtSinRow{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:5px;font-size:12px;border:0;background:none;padding:1px 2px;text-align:left;cursor:pointer;border-radius:4px}

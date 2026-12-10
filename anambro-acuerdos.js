@@ -7,15 +7,16 @@
   if (window.__anambroAcuerdos || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'acuerdos-tenerife.json?v=20261211a';
+  const URL_DATA = 'acuerdos-tenerife.json?v=20261210b';
+  const HT = () => window.AnHist.temas;
+  const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const SOURCE_TXT = 'Acuerdos del Cabildo de Tenerife I-VII (1497-1549), ed. E. Serra Ràfols, L. de la Rosa, M. Marrero, M. Padrón y B. Rivero, Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
   const COLOR = '#6a3d9a', HIP = '#d48a00';
-  const TEMA_COLOR = { 'ganado y dehesas': '#5b8c2a', 'montes y pinares': '#1f6b3a', 'aguas': '#1f78b4', 'azúcar': '#b15928', 'comercio y puertos': '#2b5fa8', 'abastos y precios': '#8c6d1f', 'pesca': '#3a8fa3', 'guanches': '#b4472a', 'gomeros': '#7a8f2a', 'esclavos': '#3b3b3b', 'portugueses': '#1f7a5c', 'sanidad': '#c0392b', 'vecindad y poblamiento': '#7a4f3a', 'gobierno del Cabildo': '#6a3d9a', 'repartimientos': '#a0522d', 'cargos': '#8e6cb8', 'justicia y castigos': '#7b1f2a', 'la Corona y la Corte': '#c9a227', 'agricultura': '#8db33a', 'oficios': '#7f6a52', 'religión e Iglesia': '#5d4a8a', 'vida urbana': '#9c8c74', 'obras públicas': '#6e7f8d', 'caminos': '#a65e2e', 'relaciones con otras islas y el exterior': '#2f8f9d', 'defensa y piratería': '#1b2f5c', 'moneda': '#b8860b', 'fiestas y devociones': '#d35d9b', 'mujeres': '#c2569b', 'enseñanza y cultura': '#3d7ab8' };
-  const GENTES_TXT = { guanches: 'guanches', gomeros: 'gomeros', canarios: 'canarios', esclavos: 'esclavos', horros: 'horros (libertos)', portugueses: 'portugueses', mujeres: 'mujeres', genoveses: 'genoveses', extranjeros: 'extranjeros', franceses: 'franceses', negros: 'negros', moriscos: 'moriscos' };
+  const GENTES_TXT = { guanches: 'guanches', gomeros: 'gomeros', canarios: 'canarios', esclavos: 'esclavos', horros: 'horros (libertos)', portugueses: 'portugueses', mujeres: 'mujeres', genoveses: 'genoveses', extranjeros: 'extranjeros', franceses: 'franceses', negros: 'negros y prietos', moriscos: 'moriscos' };
   const TOMO_TXT = { 1: 'Tomo I (1497-1507)', 2: 'Tomo II (1508-1513)', 3: 'Tomo III (1514-1518)', 4: 'Tomo IV (1518-1525)', 5: 'Tomo V (1525-1533)', 6: 'Tomo VI (1538-1544)', 7: 'Tomo VII (1545-1549)' };
   const ROMANO = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII' };
   const Y0 = 1497, Y1 = 1549;
-  const BLANK = () => ({ tema: '', gente: '', municipio: '', q: '', desde: Y0, hasta: Y1, hipotesis: true, comarcas: true, ambito: '', tomo: '', ids: null });
+  const BLANK = () => ({ bloque: '', sub: '', gente: '', municipio: '', q: '', desde: Y0, hasta: Y1, hipotesis: true, comarcas: true, ambito: '', tomo: '', ids: null });
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fechaTxt = (f) => { if (!f) return 's. f.'; const [y, m, d] = f.split('-').map(Number); return d + ' de ' + MESES[m - 1] + ' de ' + y; };
   const year = (a) => (a.fecha ? +a.fecha.slice(0, 4) : null);
@@ -36,7 +37,8 @@
   function passes(a) {
     const s = state, y = year(a);
     if (s.ids && !s.ids.has(a.id)) return false;
-    if (s.tema && !a.temas.includes(s.tema)) return false;
+    if (s.bloque && !(a.bloques || []).includes(s.bloque)) return false;
+    if (s.sub && !(a.subtemas || []).includes(s.sub)) return false;
     if (s.ambito && a.ambito !== s.ambito) return false;
     if (s.tomo && String(a.tomo) !== String(s.tomo)) return false;
     if (s.gente && !(a.gentes || []).includes(s.gente)) return false;
@@ -56,7 +58,7 @@
     const here = lugarK ? a.lugares.find((l) => l.k === lugarK) : null;
     let h = '<div class="anAcFicha' + (lugarK && a.id === selAcuerdo ? ' sel' : '') + '" data-ac="' + esc(a.id) + '">';
     h += '<div class="anAcHead"><b>' + etiqueta(a) + '</b> · 📅 ' + (a.fechaTxt ? esc(a.fechaTxt) : fechaTxt(a.fecha)) + '</div>';
-    h += '<div class="anAcTemas">' + a.temas.map((t) => '<span class="anAcTema" style="border-color:' + (TEMA_COLOR[t] || COLOR) + '">' + esc(t) + '</span>').join('') + '</div>';
+    h += '<div class="anAcTemas">' + HT().chipsHTML(a.subtemas, a.bloques) + '</div>';
     if (here && here.papel) h += '<div class="anAcPapel">📍 Aquí: ' + esc(here.papel) + (here.lit ? ' <small>(«' + esc(here.lit) + '»)</small>' : '') + (here.implicito ? ' <span class="anAcTag anAcCtx">deducido del contexto</span><br><small>El acuerdo no nombra el lugar: ' + esc(here.implicito) + '.</small>' : '') + '</div>';
     if (a.ambito === 'villa') h += '<span class="anAcTag anAcVilla">asunto de la villa</span> ';
     h += '<div>' + esc(a.resumen) + '</div>';
@@ -70,6 +72,7 @@
     h += '<small class="anAcSrc">Fuente: ' + esc(a.fuente.cita) + ', ' + (a.tomo === 1 ? 'n.º ' : 'cabildo n.º ') + esc(a.fuente.num) + ', p. ' + a.fuente.pagina + '. ' + (a.tomo >= 6 ? 'Resumen hecho sobre la transcripción literal del acta. ' : a.tomo > 1 ? 'Resumen hecho sobre el extracto de los editores. ' : '') + pdfLink(a) + '</small>';
     return h + '</div>';
   }
+  function colA(a) { return HT().color(HT().principal(a.bloques)) || COLOR; }
   function etiqueta(a) { return a.tomo === 1 ? 'Acuerdo ' + esc(a.n) : 'T. ' + ROMANO[a.tomo] + ' · cabildo ' + esc(a.n); }
   function lugarHTML(k) {
     const g = DB.lugares[k];
@@ -86,10 +89,10 @@
   /* ---------- mapa ---------- */
   function countFor(k) { return DB.lugares[k].acuerdos.reduce((n, id) => n + (passes(DB.byId.get(id)) ? 1 : 0), 0); }
   function colorFor(k) {
-    if (state.tema) return TEMA_COLOR[state.tema] || COLOR;
-    const c = {}; DB.lugares[k].acuerdos.forEach((id) => { const a = DB.byId.get(id); if (passes(a)) a.temas.forEach((t) => (c[t] = (c[t] || 0) + 1)); });
-    const top = Object.entries(c).sort((x, y) => y[1] - x[1])[0];
-    return top ? TEMA_COLOR[top[0]] || COLOR : COLOR;
+    if (state.sub || state.bloque) return HT().color(state.sub || state.bloque);
+    const c = {}; DB.lugares[k].acuerdos.forEach((id) => { const a = DB.byId.get(id); if (passes(a)) { const b = HT().principal(a.bloques); if (b) c[b] = (c[b] || 0) + 1; } });
+    const top = Object.entries(c).sort((x, y) => y[1] - x[1] || HT().orden(x[0]) - HT().orden(y[0]))[0];
+    return top ? HT().color(top[0]) : COLOR;
   }
   function build() {
     if (layer) { try { map.removeLayer(layer); } catch (e) { } }
@@ -124,7 +127,7 @@
   function showZona(id) {
     const a = DB.byId.get(id); if (!a || !a.zona) return;
     if (zonaLayer) map.removeLayer(zonaLayer);
-    zonaLayer = L.geoJSON(a.zona.geojson, { style: { color: '#111', weight: 2.5, dashArray: '8 6', fillColor: (TEMA_COLOR[a.temas[0]] || COLOR), fillOpacity: 0.12 }, interactive: false }).addTo(map);
+    zonaLayer = L.geoJSON(a.zona.geojson, { style: { color: '#111', weight: 2.5, dashArray: '8 6', fillColor: colA(a), fillOpacity: 0.12 }, interactive: false }).addTo(map);
     zonaLayer.bindTooltip('Zona del acuerdo ' + a.n + ' (aproximada)', { permanent: false });
     try { map.fitBounds(zonaLayer.getBounds(), { padding: [40, 40], maxZoom: 13 }); } catch (e) { }
     const s = $('acuerdosZonaInfo'); if (s) s.innerHTML = 'Zona del acuerdo ' + esc(a.n) + ' dibujada (aproximada). <button type="button" class="anAcChip" id="acuerdosZonaOff">Quitar</button>';
@@ -139,8 +142,8 @@
   function goTo(id) {
     return load().then(() => {
       const a = DB.byId.get(id); if (!a) return;
-      const ck = $('acuerdosCheck'); if (ck && !ck.checked) ck.checked = true;
-      if (!passes(a)) { Object.assign(state, BLANK()); if (recPaso >= 0) { recPaso = -1; renderRec(); } syncControls(); }
+      const ck = $('acuerdosCheck'); if (ck && !ck.checked) { ck.checked = true; ck.dispatchEvent(new Event('change')); return new Promise((r) => setTimeout(r, 80)).then(() => goTo(id)); }
+      if (!passes(a)) { Object.assign(state, BLANK()); if (recPaso >= 0) { recPaso = -1; recSel = -1; renderRec(); } syncControls(); }
       selAcuerdo = id;
       const k = a.lugares.map((l) => l.k).find((x) => DB.lugares[x].geojson && (state.comarcas || DB.lugares[x].tipo !== 'comarca')) || a.lugares.map((l) => l.k).find((x) => DB.lugares[x].geojson);
       if (k && DB.lugares[k].tipo === 'comarca') state.comarcas = true;
@@ -149,31 +152,31 @@
       if (k) openLugar(k, !!a.zona); else { build(); showDetalle(a); }
     });
   }
-  function showDetalle(a) { const d = $('acuerdosDetalle'); if (d) { d.innerHTML = acuerdoHTML(a, null); d.hidden = false; d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+  function showDetalle(a) { const d = $('acuerdosDetalle'); if (d) { d.innerHTML = acuerdoHTML(a, null); d.hidden = false; W('open', 'acuerdosFicha', { restore: true }); } }
 
   /* ---------- panel ---------- */
   function renderList() {
     const box = $('acuerdosList'); if (!box) return;
     const L2 = filtered().filter((a) => a.lugares.length).sort((x, y) => (x.fecha || '').localeCompare(y.fecha || ''));
-    box.innerHTML = (L2.length > 400 ? '<small>' + L2.length + ' acuerdos con lugar: se muestran los 400 primeros; filtra por tema, tomo o años para ver otros.</small>' : '') + L2.slice(0, 400).map((a) => '<button type="button" class="anAcItem' + (a.id === selAcuerdo ? ' on' : '') + '" data-ac-go="' + esc(a.id) + '"><span style="background:' + (TEMA_COLOR[a.temas[0]] || COLOR) + '"></span><b>' + etiqueta(a) + '</b> · ' + esc(a.fecha || '') + ' · ' + esc(a.resumen.slice(0, 90)) + (a.resumen.length > 90 ? '…' : '') + (a.lugares.length ? '' : ' <i>(crónica)</i>') + (a.ambito === 'villa' ? ' <i>(villa)</i>' : '') + (a.lugares.some((l) => l.implicito) ? ' <i>(lugar por el contexto)</i>' : '') + '</button>').join('') || '<small>Ningún acuerdo con estos filtros.</small>';
+    box.innerHTML = (L2.length > 400 ? '<small>' + L2.length + ' acuerdos con lugar: se muestran los 400 primeros; filtra por tema, tomo o años para ver otros.</small>' : '') + L2.slice(0, 400).map((a) => '<button type="button" class="anAcItem' + (a.id === selAcuerdo ? ' on' : '') + '" data-ac-go="' + esc(a.id) + '"><span style="background:' + colA(a) + '"></span><b>' + etiqueta(a) + '</b> · ' + esc(a.fecha || '') + ' · ' + esc(a.resumen.slice(0, 90)) + (a.resumen.length > 90 ? '…' : '') + (a.lugares.length ? '' : ' <i>(crónica)</i>') + (a.ambito === 'villa' ? ' <i>(villa)</i>' : '') + (a.lugares.some((l) => l.implicito) ? ' <i>(lugar por el contexto)</i>' : '') + '</button>').join('') || '<small>Ningún acuerdo con estos filtros.</small>';
   }
   function renderSinLugar() {
     const box = $('acuerdosSinLugar'); if (!box) return;
     const S = filtered().filter((a) => !a.lugares.some((l) => DB.lugares[l.k].geojson)).sort((x, y) => (x.fecha || '').localeCompare(y.fecha || ''));
     let h = '<summary><b>📜 Crónica: acuerdos sin lugar en el mapa (' + S.length + ')</b><br><small>Disposiciones para toda la isla, cargos, pleitos, fiestas, epidemias… ordenadas por fecha</small></summary>', yr = 0;
-    S.forEach((a) => { const y = year(a); if (y !== yr) { yr = y; h += '<div class="anAcYr">' + (y || 's. f.') + '</div>'; } h += '<button type="button" class="anAcItem" data-ac-go="' + esc(a.id) + '"><span style="background:' + (TEMA_COLOR[a.temas[0]] || COLOR) + '"></span><b>' + esc((a.fechaTxt || fechaTxt(a.fecha)).replace(/ de \d{4}$/, '')) + '</b> · ' + esc(a.resumen.length > 150 ? a.resumen.slice(0, 147) + '…' : a.resumen) + '</button>'; });
+    S.forEach((a) => { const y = year(a); if (y !== yr) { yr = y; h += '<div class="anAcYr">' + (y || 's. f.') + '</div>'; } h += '<button type="button" class="anAcItem" data-ac-go="' + esc(a.id) + '"><span style="background:' + colA(a) + '"></span><b>' + esc((a.fechaTxt || fechaTxt(a.fecha)).replace(/ de \d{4}$/, '')) + '</b> · ' + esc(a.resumen.length > 150 ? a.resumen.slice(0, 147) + '…' : a.resumen) + '</button>'; });
     box.innerHTML = h;
   }
   function renderChart() {
     const box = $('acuerdosChart'); if (!box) return;
     const F = filtered(), T = {}, Y = {}, P = {};
-    F.forEach((a) => { a.temas.forEach((t) => (T[t] = (T[t] || 0) + 1)); const y = year(a); if (y) Y[y] = (Y[y] || 0) + 1; a.lugares.forEach((l) => (P[l.k] = (P[l.k] || 0) + 1)); });
+    F.forEach((a) => { (a.bloques || []).forEach((t) => (T[t] = (T[t] || 0) + 1)); (a.subtemas || []).forEach((t) => (T[t] = (T[t] || 0) + 1)); const y = year(a); if (y) Y[y] = (Y[y] || 0) + 1; a.lugares.forEach((l) => (P[l.k] = (P[l.k] || 0) + 1)); });
     const bars = (obj, lbl, col, click) => { const e = Object.entries(obj).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...e.map((x) => x[1])); return e.map(([k, v]) => '<button type="button" class="anAcBar" ' + click(k) + '><span class="anAcBarLbl">' + esc(lbl(k)) + '</span><span class="anAcBarTrack"><span style="width:' + (v / mx) * 100 + '%;background:' + col(k) + '"></span></span><span class="anAcBarVal">' + v + '</span></button>').join(''); };
     const yrs = []; for (let y = Y0; y <= Y1; y++) yrs.push(y);
     const mxY = Math.max(1, ...yrs.map((y) => Y[y] || 0));
     const nv = F.filter((a) => a.ambito === 'villa').length, ni = F.filter((a) => a.ambito === 'isla').length;
     const nt = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }; F.forEach((a) => nt[a.tomo]++);
-    let h = '<div class="anAcAmb"><button type="button" class="anAcChip" data-ac-amb="territorio">🗺️ Territorio: ' + (F.length - nv - ni) + '</button> <button type="button" class="anAcChip" data-ac-amb="villa">🏘️ Villa: ' + nv + '</button> <button type="button" class="anAcChip" data-ac-amb="isla">📜 Crónica: ' + ni + '</button></div><div class="anAcAmb">' + [1, 2, 3, 4, 5, 6, 7].map((t) => '<button type="button" class="anAcChip' + (String(state.tomo) === String(t) ? ' on' : '') + '" data-ac-tomo="' + t + '">' + TOMO_TXT[t] + ': ' + nt[t] + '</button>').join(' ') + '</div><b>Temas</b> <small>(un acuerdo puede tener varios; toca uno para filtrar)</small>' + bars(T, (k) => k, (k) => TEMA_COLOR[k] || COLOR, (k) => 'data-ac-tema="' + esc(k) + '"');
+    let h = '<div class="anAcAmb"><button type="button" class="anAcChip" data-ac-amb="territorio">🗺️ Territorio: ' + (F.length - nv - ni) + '</button> <button type="button" class="anAcChip" data-ac-amb="villa">🏘️ Villa: ' + nv + '</button> <button type="button" class="anAcChip" data-ac-amb="isla">📜 Crónica: ' + ni + '</button></div><div class="anAcAmb">' + [1, 2, 3, 4, 5, 6, 7].map((t) => '<button type="button" class="anAcChip' + (String(state.tomo) === String(t) ? ' on' : '') + '" data-ac-tomo="' + t + '">' + TOMO_TXT[t] + ': ' + nt[t] + '</button>').join(' ') + '</div><b>Temas</b> <small>(un acuerdo puede tener varios; toca un tema para filtrar y ver sus subtemas)</small>' + HT().chartHTML(T, state, 'data-ac-bloque', 'data-ac-sub');
     h += '<b>Por año</b><div class="anAcYears">' + yrs.map((y) => '<div title="' + y + ': ' + (Y[y] || 0) + '"><span style="height:' + ((Y[y] || 0) / mxY) * 46 + 'px"></span><small>' + String(y).slice(2) + '</small></div>').join('') + '</div><small class="anAcNote">Los tomos I, VI y VII traen las actas íntegras; los tomos II a V son extractos por sesiones. Faltan los libros de 1533 a 1538. Los años con muchos acuerdos reflejan también cuánto se conservó.</small>';
     const top = Object.fromEntries(Object.entries(P).sort((a, b) => b[1] - a[1]).slice(0, 10));
     h += '<b>Lugares más citados</b>' + bars(top, (k) => DB.lugares[k].nombre.replace(/\s*\(.*$/, '').slice(0, 34), () => COLOR, (k) => 'data-ac-lugar="' + esc(k) + '"');
@@ -187,13 +190,15 @@
   }
   function syncControls() {
     const set = (id, v) => { const e = $(id); if (e) { if (e.type === 'checkbox') e.checked = v; else e.value = v; } };
-    set('acuerdosFTema', state.tema); set('acuerdosFGente', state.gente); set('acuerdosFMuni', state.municipio); set('acuerdosFQ', state.q);
+    if (DB) HT().fillSelects($('acuerdosFBloque'), $('acuerdosFSub'), countsAll(), state); set('acuerdosFGente', state.gente); set('acuerdosFMuni', state.municipio); set('acuerdosFQ', state.q);
     set('acuerdosFDesde', state.desde); set('acuerdosFHasta', state.hasta); set('acuerdosFHip', state.hipotesis); set('acuerdosFAmbito', state.ambito); set('acuerdosFTomo', state.tomo); set('acuerdosFComarcas', state.comarcas);
   }
+  let CALL = null;
+  function countsAll() { if (CALL) return CALL; CALL = {}; DB.acuerdos.forEach((a) => { (a.bloques || []).concat(a.subtemas || []).forEach((t) => (CALL[t] = (CALL[t] || 0) + 1)); }); return CALL; }
   let inited = false;
   function initControls() {
     if (inited || !DB) return; inited = true;
-    fillSelect('acuerdosFTema', [...new Set(DB.acuerdos.flatMap((a) => a.temas))].sort((a, b) => a.localeCompare(b, 'es')), 'Tema: todos');
+    const lg = document.querySelector('.acuerdosLegend'); if (lg) lg.innerHTML = '<small><b>Color: tema principal del lugar</b><br>' + HT().leyendaHTML() + '</small>';
     fillSelect('acuerdosFGente', [...new Set(DB.acuerdos.flatMap((a) => a.gentes || []))].sort(), 'Gentes citadas: cualquiera', (x) => 'Menciona ' + (GENTES_TXT[x] || x));
     fillSelect('acuerdosFMuni', [...new Set(Object.values(DB.lugares).flatMap((g) => g.municipios || []))].sort((a, b) => a.localeCompare(b, 'es')), 'Municipio actual: todos');
     syncControls();
@@ -201,7 +206,8 @@
   function bindControls() {
     const on = (id, ev, fn) => { const e = $(id); if (e) e.addEventListener(ev, fn); };
     const re = () => { if (DB) build(); };
-    on('acuerdosFTema', 'change', (e) => { state.tema = e.target.value; re(); });
+    on('acuerdosFBloque', 'change', (e) => { state.bloque = e.target.value; state.sub = ''; syncControls(); re(); });
+    on('acuerdosFSub', 'change', (e) => { state.sub = e.target.value; re(); });
     on('acuerdosFGente', 'change', (e) => { state.gente = e.target.value; re(); });
     on('acuerdosFMuni', 'change', (e) => { state.municipio = e.target.value; re(); });
     let tq = 0; on('acuerdosFQ', 'input', (e) => { clearTimeout(tq); tq = setTimeout(() => { state.q = e.target.value.trim(); re(); }, 250); });
@@ -211,13 +217,13 @@
     on('acuerdosFAmbito', 'change', (e) => { state.ambito = e.target.value; re(); });
     on('acuerdosFTomo', 'change', (e) => { state.tomo = e.target.value; re(); });
     on('acuerdosFComarcas', 'change', (e) => { state.comarcas = e.target.checked; re(); });
-    on('acuerdosFReset', 'click', () => { Object.assign(state, BLANK()); recPaso = -1; renderRec(); syncControls(); hideZona(); re(); });
+    on('acuerdosFReset', 'click', () => { Object.assign(state, BLANK()); recPaso = -1; recSel = -1; renderRec(); syncControls(); hideZona(); re(); });
     on('acuerdosCheck', 'change', (e) => {
       if (e.target.checked) {
         $('acuerdosStatus').textContent = 'Cargando acuerdos…';
-        load().then(() => { initControls(); build(); $('acuerdosStatus').textContent = ''; try { if (!map.getBounds().intersects(L.latLngBounds([28.3, -16.6], [28.6, -16.1]))) map.fitBounds([[28.38, -16.6], [28.58, -16.2]]); } catch (er) { } })
+        load().then(() => { initControls(); build(); $('acuerdosStatus').textContent = ''; if (!(window.AnWin && ['acuerdosBuscar', 'acuerdosRecorridos', 'acuerdosGrafico'].some((w) => window.AnWin.isOpen(w)))) W('open', 'acuerdosBuscar'); try { if (!map.getBounds().intersects(L.latLngBounds([28.3, -16.6], [28.6, -16.1]))) map.fitBounds([[28.38, -16.6], [28.58, -16.2]]); } catch (er) { } })
           .catch((er) => { $('acuerdosStatus').textContent = 'No se pudieron cargar los acuerdos (' + er.message + ').'; e.target.checked = false; });
-      } else { if (layer) map.removeLayer(layer); hideZona(); }
+      } else { if (layer) map.removeLayer(layer); hideZona(); W('closeGroup', 'acuerdos'); }
     });
     document.addEventListener('click', (e) => {
       const t = e.target.closest ? e.target : null; if (!t) return;
@@ -227,16 +233,20 @@
       if (t.closest('#acuerdosZonaOff')) { e.preventDefault(); hideZona(); return; }
       const am2 = t.closest('[data-ac-amb]'); if (am2) { e.preventDefault(); state.ambito = state.ambito === am2.dataset.acAmb ? '' : am2.dataset.acAmb; syncControls(); build(); return; }
       const to = t.closest('[data-ac-tomo]'); if (to) { e.preventDefault(); state.tomo = String(state.tomo) === to.dataset.acTomo ? '' : to.dataset.acTomo; syncControls(); build(); return; }
-      const tm = t.closest('[data-ac-tema]'); if (tm) { e.preventDefault(); state.tema = state.tema === tm.dataset.acTema ? '' : tm.dataset.acTema; syncControls(); build(); return; }
+      const tb = t.closest('[data-ac-bloque]'); if (tb) { e.preventDefault(); const v = tb.dataset.acBloque; if (state.bloque === v) { state.bloque = ''; } else { state.bloque = v; } state.sub = ''; syncControls(); build(); return; }
+      const ts = t.closest('[data-ac-sub]'); if (ts) { e.preventDefault(); state.sub = state.sub === ts.dataset.acSub ? '' : ts.dataset.acSub; syncControls(); build(); return; }
       const rc = t.closest('[data-ac-rec]'); if (rc) { e.preventDefault(); recGo(rc.dataset.acRec); return; }
-      if (t.closest('#acuerdosRecStart')) { e.preventDefault(); recGo(0); return; }
+      const rs = t.closest('[data-ac-recsel]'); if (rs) { e.preventDefault(); recStart(rs.dataset.acRecsel); return; }
       const am = t.closest('[data-ac-muni]'); if (am) { e.preventDefault(); openMunicipio(am.dataset.acMuni); }
     });
   }
 
 
-  /* ---------- recorrido: los guanches en las actas ---------- */
-  const REC = [
+  /* ---------- recorridos guiados por las actas ---------- */
+  const RECS = [
+    { id: 'guanches', t: 'Los guanches en las actas', y: '1497-1549', icono: '🧭',
+      intro: 'De los esclavos alzados y los bandos de paces a los vecinos que el escribano todavía llama «guanches»: cómo cambia lo que el Cabildo dice de ellos en medio siglo.',
+      pasos: [
     { t: '«La isla revuelta»', y: '1498-1499', ids: ['A1-47', 'A1-116', 'A1-118', 'A1-124', 'A1-125'],
       x: 'Recién acabada la conquista, el Cabildo habla de esclavos guanches que huyen a los montes: los «alzados». Quien los captura se los queda, salvo si son de los cuatro bandos de paces (Anaga, Güímar, Abona y Adeje), que habían pactado con los castellanos: por esos se paga una recompensa. Ya aparece una idea que se repetirá: soltar a algunos guanches para que ayuden a atrapar a los demás.' },
     { t: 'Pastores bajo vigilancia', y: '1499-1505', ids: ['A1-98', 'A1-104', 'A1-346', 'A1-376', 'A1-452'],
@@ -247,6 +257,8 @@
       x: 'Se destierra a los guanches acusados de robar ganado y se prohíbe que vuelvan, so pena de muerte. Pero vuelven: en 1513 los regidores se quejan de que muchos desterrados han regresado, van de hato en hato y, como conocen la tierra, nadie los atrapa. Se manda que todos los guanches mayores de quince años se presenten en la villa el día de Año Nuevo.' },
     { t: 'Vivir en poblado', y: '1508-1513', ids: ['A2-2-4', 'A2-186-1', 'A2-186-2', 'A2-270-1'],
       x: 'El Cabildo quiere a los guanches y gomeros en los pueblos, para que oigan misa y sean «doctrinados en la fe»; ellos apelan y dicen dónde la oyen. Mientras, otras actas los muestran ya dentro de la sociedad colonial: una epidemia confina a las familias guanches de Anaga en su valle, y un vecino deja en su testamento tierra en Tejina a Francisco Guanche.' },
+    { t: 'Los hijos de los reyes', y: '1502-1508', ids: ['A1-288', 'A1-291', 'A1-831', 'A2-40-5'],
+      x: 'Los linajes de los antiguos reyes siguen ahí después de la conquista, ahora con «don» delante del nombre. En 1502, cuatro guanches de Tacoronte piden que les entreguen a don Pedro de Adeje, preso, porque conoce la tierra donde andan los alzados. En 1505 se castiga a «los herederos del Rey de Adeje» en Daute. En 1508 aparece en la cárcel «don Enrique, guanche»: según el autor de la capa sería Enrique de Anaga, hijo del rey de Anaga, que poco antes había declarado contra el Adelantado en su juicio de residencia. Sus hermanos don Diego, don Fernando y don Juan aparecen en la capa de testamentos de guanches.' },
     { t: 'Antón Azate, guarda y portavoz', y: '1506-1514', ids: ['A1-675', 'A1-758', 'A3-15-17', 'A3-15-16', 'A3-15-18'],
       x: 'Antón Azate, guanche, guarda las dehesas de la isla por la mitad de las penas que imponga. En 1514 los guanches le dan poder ante escribano y él apela «en nombre de los naturales guanches» contra una ordenanza que los desarma: alega que quedan muy pocos y que casi todos son de los bandos de paces. Un guanche usando la justicia castellana para defender a los suyos.' },
     { t: 'El debate de las armas', y: '1514', ids: ['A3-15-4', 'A3-15-5', 'A3-15-28', 'A3-15-32', 'A3-15-36', 'A3-15-20'],
@@ -257,27 +269,50 @@
       x: 'Después de 1518 dejan de aparecer ordenanzas contra los guanches. En 1522 un regidor aún los cuenta como grupo aparte, junto a canarios, gomeros y esclavos, que serían «la cuarta parte de la isla». Luego la palabra vuelve de vez en cuando, pero como una seña de origen junto al nombre de un vecino: en 1526 se permite a Juan Alonso y Francisco de Berlanga, «guanches», tener perros para matar perros salvajes en Abona, como a otros criadores; en 1547 Bastián Sánchez, «guanche», tiene un hato en Acentejo con cabras con tiña, como tantos otros. Siguen siendo nombrados como guanches, pero ya son ganaderos de la isla como los demás: es la integración que dejan ver los acuerdos.' },
     { t: 'Los últimos alzados', y: '1539-1547', ids: ['A6-60-5', 'A6-92-5', 'A7-140-1'],
       x: 'Aún hay «alzados» en las montañas y partes fragosas: en 1539 un regidor va hasta Buenavista a hacer probanza sobre ellos, pero el acta no dice quiénes son. En 1547 los que andan alzados en la Punta del Hidalgo y Taborno son hombres naturales de La Gomera. El monte sigue siendo refugio, pero los acuerdos ya no lo presentan como un problema de los guanches.' },
+      ] },
+    { id: 'africanos', t: 'Negros y prietos en las actas', y: '1515-1549', icono: '🌍',
+      intro: 'En la Tenerife del siglo XVI vivieron muchos negros: la mayoría esclavizados, traídos de la costa occidental de África, muchos por la trata portuguesa; otros habían conseguido la libertad (los horros). Las actas los llaman «negros» o «prietos», y así los llamamos aquí. Los moriscos y berberiscos, del norte de África, son otro grupo y tienen su propio subtema. Es una de las historias menos conocidas de la isla.',
+      pasos: [
+        { t: 'Llegan en los barcos', y: '1518', ids: ['A4-36-1', 'A4-37-3'],
+          x: 'En diciembre de 1518 llega a Santa Cruz un navío portugués con negros esclavizados. Lo que preocupa al Cabildo es la salud de la isla: el barco viene de tierra «sospechosa» y se decide desembarcarlas en el campo, apartadas, en cuarentena. Cuatro días después las actas cuentan algo más: tras mucho tiempo en el mar y mucha hambre, algunas habían muerto en la travesía, una de ellas de viruela. Es una de las pocas veces que los acuerdos dejan ver la trata de cerca.' },
+        { t: 'Trabajo en el campo', y: '1516-1529', ids: ['A3-158-1', 'A5-205-2'],
+          x: 'Las ordenanzas las nombran trabajando, y casi siempre bajo sospecha: en 1516 el Cabildo culpa de los fuegos que se encienden en los pagos de Tacoronte y el Peñol a quienes guisan allí, a menudo «negros y muchachos»; en 1529, entre quienes espigan en los rastrojos cita a «moros e moriscos y moriscas y negras y negros». Aparecen en la mano de obra más dura del campo.' },
+        { t: 'Pedro, el verdugo del Concejo', y: '1530-1532', ids: ['A5-267-1', 'A5-453-1'],
+          x: 'Nadie quería ser verdugo. En 1530, a falta de uno, se toma para el oficio a un esclavo negro de un vecino; en 1532 el propio Concejo tiene un esclavo, Pedro, comprado para ese oficio, que está preso por ladrón y al que se saca de la cárcel con la fianza de un regidor. La institución que gobernaba la isla era también propietaria de personas.' },
+        { t: 'La huida', y: '1515-1523', ids: ['A3-84-15', 'A4-44-3', 'A4-50-3', 'A4-341-4', 'A4-418-7'],
+          x: 'Escapar fue la respuesta más repetida. En 1515 el Cabildo dice que huyen a los montes muchos esclavos «guanches, negros y moriscos», algunos alzados desde hace cuatro o cinco años. En 1519 se nombra un alguacil de cuadrillas contra los esclavos «blancos y prietos» alzados, y después se les ofrece volver sin castigo. Un procurador se queja de una esclava que «se le escapa cada día». Otros huyen por mar, en barcas de pesca, hacia Berbería.' },
+        { t: 'Vigilar y apartar', y: '1521-1539', ids: ['A4-200-2', 'A4-284-2', 'A4-310-8', 'A6-56-4'],
+          x: 'Las ordenanzas intentan aislarlas: tras la campana de queda no pueden andar por la calle; nadie les dará de comer ni de beber, ni les comprará nada, ni las acogerá en su casa; ningún esclavo, «blanco o prieto», llevará armas sin su señor. En 1521 el visitador de la Iglesia pone entredicho por una esclava negra presa: el acta no cuenta su historia, pero su caso llegó a enfrentar a la Iglesia con el Cabildo.' },
+        { t: 'Libres: los horros', y: '1515-1549', ids: ['A3-117-3', 'A5-205-4', 'A7-190-2', 'A7-287-4'],
+          x: 'Junto a las personas esclavizadas vivían negros libres, los horros. En 1515 una «mujer prieta» defiende ante el Cabildo la parte de un solar que había comprado. En 1529 los «negros horros» deben explicar de quién compraron el grano que guardan en casa, y en 1549 se les prohíbe acoger a esclavos. En 1548 las actas fijan el precio del agua que venden por la ciudad «las negras»: el oficio de aguadora, en manos de mujeres negras. Una presencia cotidiana que la memoria de la isla casi ha olvidado.' },
+      ] },
   ];
-  let recPaso = -1;
+  let recSel = -1, recPaso = -1;
+  const curRec = () => RECS[recSel];
   function renderRec() {
     const box = $('acuerdosRec'); if (!box) return;
-    if (recPaso < 0) { box.innerHTML = '<small>Un recorrido guiado, paso a paso, por lo que dicen los acuerdos de los guanches: de los esclavos alzados y los bandos de paces a los vecinos que el escribano todavía llama «guanches». Cada paso muestra en el mapa solo sus acuerdos.</small><br><button type="button" class="action" id="acuerdosRecStart">Empezar el recorrido</button>'; return; }
-    const p = REC[recPaso], acs = p.ids.map((id) => DB && DB.byId.get(id)).filter(Boolean);
-    let h = '<div class="anAcRecNav"><button type="button" class="anAcChip" data-ac-rec="' + (recPaso - 1) + '"' + (recPaso ? '' : ' disabled') + '>◀</button> <b>Paso ' + (recPaso + 1) + ' de ' + REC.length + '</b> <button type="button" class="anAcChip" data-ac-rec="' + (recPaso + 1) + '"' + (recPaso < REC.length - 1 ? '' : ' disabled') + '>▶</button> <button type="button" class="anAcChip" data-ac-rec="fin">Salir</button></div>';
+    if (recSel < 0 || recPaso < 0) {
+      box.innerHTML = '<div class="anAcRecIntro">Recorridos guiados, paso a paso, por lo que dicen las actas. Cada paso muestra en el mapa solo sus acuerdos.</div>' + RECS.map((r, i) => '<button type="button" class="anAcRecCard" data-ac-recsel="' + i + '"><b>' + r.icono + ' ' + esc(r.t) + '</b> <small>(' + esc(r.y) + ' · ' + r.pasos.length + ' pasos)</small><br>' + esc(r.intro) + '</button>').join('');
+      return;
+    }
+    const R = curRec(), P = R.pasos, p = P[recPaso], acs = p.ids.map((id) => DB && DB.byId.get(id)).filter(Boolean);
+    let h = '<div class="anAcRecNav"><button type="button" class="anAcChip" data-ac-rec="' + (recPaso - 1) + '"' + (recPaso ? '' : ' disabled') + '>◀</button> <b>' + R.icono + ' ' + esc(R.t) + ' · paso ' + (recPaso + 1) + ' de ' + P.length + '</b> <button type="button" class="anAcChip" data-ac-rec="' + (recPaso + 1) + '"' + (recPaso < P.length - 1 ? '' : ' disabled') + '>▶</button> <button type="button" class="anAcChip" data-ac-rec="fin">Salir</button></div>';
     h += '<div class="anAcRecT">' + esc(p.t) + ' <small>(' + esc(p.y) + ')</small></div><div class="anAcRecX">' + esc(p.x) + '</div>';
-    h += '<div class="anAcRecL"><small><b>Los acuerdos de este paso</b> (toca uno para leer la ficha):</small>' + acs.map((a) => '<button type="button" class="anAcItem" data-ac-go="' + esc(a.id) + '"><span style="background:' + (TEMA_COLOR[a.temas[0]] || COLOR) + '"></span><b>' + etiqueta(a) + '</b> · ' + esc(a.fechaTxt || fechaTxt(a.fecha)) + ' · ' + esc(a.resumen.length > 110 ? a.resumen.slice(0, 107) + '…' : a.resumen) + '</button>').join('') + '</div>';
-    h += '<div class="anAcRecDots">' + REC.map((r, i) => '<button type="button" title="' + esc(r.t) + '" class="anAcRecDot' + (i === recPaso ? ' on' : '') + '" data-ac-rec="' + i + '"></button>').join('') + '</div>';
+    h += '<div class="anAcRecL"><small><b>Los acuerdos de este paso</b> (toca uno para leer la ficha):</small>' + acs.map((a) => '<button type="button" class="anAcItem" data-ac-go="' + esc(a.id) + '"><span style="background:' + colA(a) + '"></span><b>' + etiqueta(a) + '</b> · ' + esc(a.fechaTxt || fechaTxt(a.fecha)) + ' · ' + esc(a.resumen.length > 110 ? a.resumen.slice(0, 107) + '…' : a.resumen) + '</button>').join('') + '</div>';
+    h += '<div class="anAcRecDots">' + P.map((r, i) => '<button type="button" title="' + esc(r.t) + '" class="anAcRecDot' + (i === recPaso ? ' on' : '') + '" data-ac-rec="' + i + '"></button>').join('') + '</div>';
     box.innerHTML = h;
   }
+  function recStart(i) { recSel = +i; recGo(0); }
   function recGo(i) {
-    if (i === 'fin') { recPaso = -1; state.ids = null; renderRec(); if (DB) build(); return; }
-    i = +i; if (!(i >= 0 && i < REC.length)) return;
+    if (i === 'fin') { recPaso = -1; recSel = -1; state.ids = null; renderRec(); if (DB) build(); return; }
+    if (recSel < 0) recSel = 0;
+    i = +i; const P = curRec().pasos; if (!(i >= 0 && i < P.length)) return;
     load().then(() => {
       initControls();
-      Object.assign(state, BLANK()); state.ids = new Set(REC[i].ids); syncControls(); recPaso = i; hideZona();
+      Object.assign(state, BLANK()); state.ids = new Set(P[i].ids); syncControls(); recPaso = i; hideZona();
       const ck = $('acuerdosCheck'); if (ck && !ck.checked) ck.checked = true;
-      selLugar = null; selAcuerdo = null; map.closePopup(); build(); renderRec();
-      try { if (layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [50, 50], maxZoom: 12 }); } catch (e) { }
+      selLugar = null; selAcuerdo = null; map.closePopup(); build(); renderRec(); W('open', 'acuerdosRecorridos', { restore: true });
+      try { if (layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [60, 60], maxZoom: 12 }); } catch (e) { }
     });
   }
 
@@ -290,8 +325,7 @@
       const ck = $('acuerdosCheck'); if (ck) ck.checked = true;
       build();
       try { if (layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [40, 40], maxZoom: 13 }); } catch (e) { }
-      try { const lp = $('layersPanel'); if (lp && lp.classList.contains('hidden') && typeof togglePanel === 'function') togglePanel('layersPanel'); } catch (e) { }
-      const blk = $('acuerdosBlock'); if (blk) { blk.open = true; let p = blk.parentElement; while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; } setTimeout(() => blk.scrollIntoView({ block: 'start', behavior: 'smooth' }), 120); }
+      W('open', 'acuerdosBuscar', { restore: true });
     });
   }
   function injectMuni(box, popup) {
@@ -355,12 +389,12 @@
   .anAcHr{border:0;border-top:1px dotted #bbb;margin:6px 0}
   .anAcLink{margin-top:6px;padding-top:5px;border-top:1px solid #ddd}
   .anAcMuni{margin-top:7px;padding-top:6px;border-top:1px solid #ddd}
-  #acuerdosList{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  #acuerdosList{display:flex;flex-direction:column;gap:2px;margin-top:4px}
   #acuerdosSinLugar{margin-top:4px} #acuerdosSinLugar .anAcItem{display:block;width:100%;margin-top:2px}
   .anAcItem{text-align:left;font-size:12px;border:1px solid #d5dde2;background:#fff;border-radius:6px;padding:3px 6px;cursor:pointer}
   .anAcItem.on{border-color:#17324d;background:#eef4f8}
   .anAcItem span{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
-  #acuerdosChart{margin:6px 0;padding:6px;border:1px solid #d5dde2;border-radius:8px;background:#fbfcfd;font-size:12px}
+  #acuerdosChart{margin:0;font-size:12px}
   .anAcBar{display:grid;grid-template-columns:150px 1fr 30px;gap:5px;align-items:center;width:100%;border:0;background:none;padding:1px 2px;font-size:12px;text-align:left;cursor:pointer;border-radius:4px}
   .anAcBar:hover{background:#eef4f8}
   .anAcBarTrack{height:11px;background:#f0f2f4;border-radius:3px;overflow:hidden;display:block} .anAcBarTrack span{display:block;height:100%}
@@ -371,8 +405,10 @@
   .anAcNote{display:block;color:#555;margin-top:4px;line-height:1.3}
   .acuerdosFilters{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0}
   .acuerdosFilters select,.acuerdosFilters input{width:100%;font-size:12px;box-sizing:border-box}
-  #acuerdosDetalle{margin-top:6px;padding:6px;border:1px solid #6a3d9a;border-radius:8px;background:#fff}
-  .acuerdosLegend span{display:inline-block;width:12px;height:10px;margin:0 3px 0 8px;vertical-align:middle;border:1px solid #0003}
+  #acuerdosDetalle{margin:0}
+  .anAcLeg2{display:block;margin:3px 0 4px;color:#444}
+  .anAcLegHip{display:inline-block;width:11px;height:9px;background:#fff1d6;border:1px dashed #d48a00;vertical-align:middle;margin-right:3px}
+  .anAcLegSq{display:inline-block;width:9px;height:9px;background:#ddd;border:2px solid #222;vertical-align:middle;margin-right:3px}
   .anAcRecNav{display:flex;gap:4px;align-items:center;margin:4px 0}
   .anAcRecT{font-weight:700;font-size:14px;color:#b4472a;margin:3px 0}
   .anAcRecX{font-size:13px;line-height:1.4;background:#fbf3ef;border-left:3px solid #b4472a;padding:5px 8px;border-radius:4px}
@@ -380,10 +416,14 @@
   .anAcRecDots{display:flex;gap:4px;justify-content:center;margin-top:6px}
   .anAcRecDot{width:11px;height:11px;border-radius:50%;border:1px solid #b4472a;background:#fff;padding:0;cursor:pointer}
   .anAcRecDot.on{background:#b4472a}
-  #acuerdosRec{margin:4px 0;padding:6px;border:1px solid #e3c7bc;border-radius:8px;background:#fff}
+  #acuerdosRec{margin:0}
+  .anAcRecIntro{font-size:12.5px;line-height:1.4;margin:4px 0 6px}
+  .anAcRecCard{display:block;width:100%;text-align:left;border:1px solid #e3c7bc;background:#fff;border-radius:8px;padding:7px 9px;margin:0 0 6px;cursor:pointer;font-size:12.5px;line-height:1.35}
+  .anAcRecCard:hover{background:#fbf3ef}
+  .anAcRecCard b{color:#b4472a;font-size:13.5px}
   .anAcChip:disabled{opacity:.4;cursor:default}
   `;
   document.head.appendChild(css);
-  bindControls();
-  window.__anambroAcuerdos = { REC, recGo, load, goTo, openLugar, openMunicipio, state, layer: () => layer, data: () => DB, injectMuni };
+  bindControls(); renderRec();
+  window.__anambroAcuerdos = { RECS, recGo, recStart, load, goTo, openLugar, openMunicipio, state, layer: () => layer, data: () => DB, injectMuni };
 })();
