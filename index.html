@@ -498,6 +498,36 @@
 <div data-anwin="testamentosGrafico" data-anwin-group="testamentos" data-anwin-title="📊 ¿De qué hablan los testamentos?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="testamentosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
 <div data-anwin="testamentosFicha" data-anwin-group="testamentos" data-anwin-title="⚱️ Ficha del documento" data-anwin-nobtn data-anwin-auto="testamentosDetalle" data-anwin-w="420" data-anwin-h="480" data-anwin-x="590" data-anwin-y="180" hidden><div id="testamentosDetalle" hidden></div></div>
 </div></details>
+<details class="layerSubcategory" id="protocolosBlock"><summary>✒️ Protocolos notariales</summary>
+<label><input id="protocolosCheck" type="checkbox"/> <b>Protocolos notariales de Tenerife</b> <small>(Juan Ruiz de Berlanga, 1507-1508; Hernán Guerra, 1508-1511; Alonso Gutiérrez, 1520-1521)</small></label>
+<div class="layerSubBlock">
+<small>Lo que se firmaba ante escribano: ventas de casas y tierras, arriendos de bueyes, partidos de cañas y de cabras, soldadas, fletes de azúcar, préstamos, cartas de libertad, testamentos. Cada escritura aparece en los lugares que nombra, clasificada con los mismos temas que las demás capas. Se irán sumando escribanos.</small>
+<div class="anWinBtnsGrid" data-anwin-btns="protocolos"></div>
+<small class="anPatLeg"><b>Precisión de la ubicación:</b><i style="background:#2f6f6a;border:1.5px solid #0f2e2c"></i>conocida<i style="background:#a8cbc8;border:2px dashed #2f6f6a"></i>aproximada<i style="background:#fff;border:2px dotted #2f6f6a"></i>solo el pueblo</small><br>
+<small id="protocolosStatus"></small>
+<div data-anwin="protocolosBuscar" data-anwin-group="protocolos" data-anwin-title="✒️ Protocolos notariales · buscar y filtrar" data-anwin-btn="🔎 Buscar y filtrar" data-anwin-w="370" data-anwin-h="520" data-anwin-x="205" data-anwin-y="180" hidden>
+<div class="acuerdosFilters">
+<select id="protocolosFBloque"><option value="">Tema: todos</option></select>
+<select id="protocolosFSub" disabled><option value="">Subtema: elige antes un tema</option></select>
+<select id="protocolosFLibro" style="grid-column:1/3"><option value="">Escribano: todos</option></select>
+<select id="protocolosFTipo" style="grid-column:1/3"><option value="">Tipo de escritura: todas</option></select>
+<select id="protocolosFGente" style="grid-column:1/3"><option value="">Gentes: cualquiera</option></select>
+<input id="protocolosFQ" type="search" placeholder="Buscar un nombre, un lugar, una palabra…" style="grid-column:1/3"/>
+<label><small>Desde</small> <input id="protocolosFDesde" type="number" min="1500" max="1600" value="1500"/></label>
+<label><small>Hasta</small> <input id="protocolosFHasta" type="number" min="1500" max="1600" value="1600"/></label>
+</div>
+<div class="row"><button class="action" id="protocolosFReset" type="button">Quitar filtros</button></div>
+<small id="protocolosCount"></small>
+<div id="protocolosList"></div>
+</div>
+<div data-anwin="protocolosRecorridos" data-anwin-group="protocolos" data-anwin-title="🧭 Recorridos por las escrituras" data-anwin-btn="🧭 Recorridos" data-anwin-w="400" data-anwin-h="560" data-anwin-x="225" data-anwin-y="200" hidden><div id="protocolosRec"></div></div>
+<div data-anwin="protocolosPersonasW" data-anwin-group="protocolos" data-anwin-title="👥 Personas y guanches" data-anwin-btn="👥 Personas" data-anwin-w="420" data-anwin-h="540" data-anwin-x="235" data-anwin-y="210" hidden>
+<input id="protocolosPQ" type="search" placeholder="Buscar una persona…" style="width:100%"/>
+<label><input id="protocolosPGu" type="checkbox"/> Solo guanches</label>
+<div id="protocolosPersonas"></div></div>
+<div data-anwin="protocolosGrafico" data-anwin-group="protocolos" data-anwin-title="📊 ¿Qué se firmaba ante el escribano?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="protocolosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
+<div data-anwin="protocolosFicha" data-anwin-group="protocolos" data-anwin-title="✒️ Ficha de la escritura" data-anwin-nobtn data-anwin-auto="protocolosDetalle" data-anwin-w="420" data-anwin-h="480" data-anwin-x="590" data-anwin-y="180" hidden><div id="protocolosDetalle" hidden></div></div>
+</div></details>
 <details class="layerSubcategory" id="patrimonioBlock"><summary>🏰 Patrimonio en los acuerdos</summary>
 <label><input id="patrimonioCheck" type="checkbox"/> <b>Patrimonio citado en las actas</b> <small>(1497-1549)</small></label>
 <div class="layerSubBlock">
@@ -1600,10 +1630,11 @@ function toggleLegend(){
 })();
 </script>
 <script src="anambro-perfil.js?v=20261126a"></script>
-<script src="anambro-historia-comun.js?v=20261210c"></script>
+<script src="anambro-historia-comun.js?v=20261210d"></script>
 <script src="anambro-datas.js?v=20261210c"></script>
-<script src="anambro-acuerdos.js?v=20261210c"></script>
-<script src="anambro-testamentos.js?v=20261210c"></script>
-<script src="anambro-patrimonio.js?v=20261210b"></script>
+<script src="anambro-acuerdos.js?v=20261210g"></script>
+<script src="anambro-testamentos.js?v=20261210e"></script>
+<script src="anambro-protocolos.js?v=20261210e"></script>
+<script src="anambro-patrimonio.js?v=20261210e"></script>
 </body>
 </html>

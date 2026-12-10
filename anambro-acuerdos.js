@@ -7,7 +7,7 @@
   if (window.__anambroAcuerdos || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'acuerdos-tenerife.json?v=20261210b';
+  const URL_DATA = 'acuerdos-tenerife.json?v=20261210f';
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const SOURCE_TXT = 'Acuerdos del Cabildo de Tenerife I-VII (1497-1549), ed. E. Serra Ràfols, L. de la Rosa, M. Marrero, M. Padrón y B. Rivero, Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
@@ -149,7 +149,8 @@
       if (k && DB.lugares[k].tipo === 'comarca') state.comarcas = true;
       if (a.zona) showZona(id); else hideZona();
       const d = $('acuerdosDetalle'); if (d) d.hidden = true;
-      if (k) openLugar(k, !!a.zona); else { build(); showDetalle(a); }
+      if (k) openLugar(k, !!a.zona); else build();
+      showDetalle(a);   // la ficha se abre siempre, también al llegar desde otra capa
     });
   }
   function showDetalle(a) { const d = $('acuerdosDetalle'); if (d) { d.innerHTML = acuerdoHTML(a, null); d.hidden = false; W('open', 'acuerdosFicha', { restore: true }); } }
@@ -258,7 +259,7 @@
     { t: 'Vivir en poblado', y: '1508-1513', ids: ['A2-2-4', 'A2-186-1', 'A2-186-2', 'A2-270-1'],
       x: 'El Cabildo quiere a los guanches y gomeros en los pueblos, para que oigan misa y sean «doctrinados en la fe»; ellos apelan y dicen dónde la oyen. Mientras, otras actas los muestran ya dentro de la sociedad colonial: una epidemia confina a las familias guanches de Anaga en su valle, y un vecino deja en su testamento tierra en Tejina a Francisco Guanche.' },
     { t: 'Los hijos de los reyes', y: '1502-1508', ids: ['A1-288', 'A1-291', 'A1-831', 'A2-40-5'],
-      x: 'Los linajes de los antiguos reyes siguen ahí después de la conquista, ahora con «don» delante del nombre. En 1502, cuatro guanches de Tacoronte piden que les entreguen a don Pedro de Adeje, preso, porque conoce la tierra donde andan los alzados. En 1505 se castiga a «los herederos del Rey de Adeje» en Daute. En 1508 aparece en la cárcel «don Enrique, guanche»: según el autor de la capa sería Enrique de Anaga, hijo del rey de Anaga, que poco antes había declarado contra el Adelantado en su juicio de residencia. Sus hermanos don Diego, don Fernando y don Juan aparecen en la capa de testamentos de guanches.' },
+      x: 'Los linajes de los antiguos reyes siguen ahí después de la conquista, ahora con «don» delante del nombre. En 1502, cuatro guanches de Tacoronte piden que les entreguen a don Pedro de Adeje, preso, porque conoce la tierra donde andan los alzados. En 1505 se castiga a «los herederos del Rey de Adeje» en Daute. En septiembre de 1508, «don Enrique, hijo del que fue Rey de Anaga», denuncia ante el escribano Hernán Guerra que se han vendido como cautivos guanches libres (protocolos, HG-30). En diciembre aparece en la cárcel «don Enrique, guanche», que según el autor de la capa sería él mismo. Poco antes había declarado contra el Adelantado en su juicio de residencia. Sus hermanos don Diego, don Fernando y don Juan aparecen en la capa de testamentos de guanches.' },
     { t: 'Antón Azate, guarda y portavoz', y: '1506-1514', ids: ['A1-675', 'A1-758', 'A3-15-17', 'A3-15-16', 'A3-15-18'],
       x: 'Antón Azate, guanche, guarda las dehesas de la isla por la mitad de las penas que imponga. En 1514 los guanches le dan poder ante escribano y él apela «en nombre de los naturales guanches» contra una ordenanza que los desarma: alega que quedan muy pocos y que casi todos son de los bandos de paces. Un guanche usando la justicia castellana para defender a los suyos.' },
     { t: 'El debate de las armas', y: '1514', ids: ['A3-15-4', 'A3-15-5', 'A3-15-28', 'A3-15-32', 'A3-15-36', 'A3-15-20'],
@@ -285,6 +286,34 @@
           x: 'Las ordenanzas intentan aislarlas: tras la campana de queda no pueden andar por la calle; nadie les dará de comer ni de beber, ni les comprará nada, ni las acogerá en su casa; ningún esclavo, «blanco o prieto», llevará armas sin su señor. En 1521 el visitador de la Iglesia pone entredicho por una esclava negra presa: el acta no cuenta su historia, pero su caso llegó a enfrentar a la Iglesia con el Cabildo.' },
         { t: 'Libres: los horros', y: '1515-1549', ids: ['A3-117-3', 'A5-205-4', 'A7-190-2', 'A7-287-4'],
           x: 'Junto a las personas esclavizadas vivían negros libres, los horros. En 1515 una «mujer prieta» defiende ante el Cabildo la parte de un solar que había comprado. En 1529 los «negros horros» deben explicar de quién compraron el grano que guardan en casa, y en 1549 se les prohíbe acoger a esclavos. En 1548 las actas fijan el precio del agua que venden por la ciudad «las negras»: el oficio de aguadora, en manos de mujeres negras. Una presencia cotidiana que la memoria de la isla casi ha olvidado.' },
+      ] },
+    { id: 'pez', t: 'La pez: del pinar al barco', y: "1498-1549", icono: '🌲',
+      intro: 'Lo que dicen las actas sobre la pez: quién puede hacerla, los hornos, la saca, el daño a los pinares y la renta del Concejo. El mismo recorrido, en la capa de protocolos notariales, suma las escrituras, las datas y los testamentos.',
+      pasos: [
+        { t: "Quién puede hacer pez", y: "1498-1509", ids: ["A1-25", "A1-32", "A1-91", "A1-143", "A1-155", "A1-159", "A1-192", "A1-273", "A1-798", "A2-62-2"],
+          x: "Desde 1498 los pinares son dehesa del Concejo y la pez paga un derecho por quintal. Solo pueden hacerla los vecinos, y el Cabildo les exige casa en la villa y viña plantada." },
+        { t: "Hornos en el monte", y: "1500-1549", ids: ["A1-194", "A5-49-2", "A6-246-3", "A6-295-2", "A6-355-7", "A6-400-1", "A7-25-5", "A7-165-5", "A7-180-3", "A7-244-1"],
+          x: "La pez se saca quemando la tea de los pinos en hornos levantados en el monte. Las datas reparten sitios para hornos y los protocolos los compran y venden; el Cabildo intenta limitarlos. En la capa de protocolos notariales, este recorrido añade las escrituras de compraventa, pagos y fletes de pez." },
+        { t: "Hacia fuera", y: "1498-1546", ids: ["A1-25", "A1-249", "A1-273", "A2-62-2", "A2-182-4", "A2-223-7", "A3-84-10", "A3-102-16", "A5-62-1", "A5-148-3", "A5-490-2", "A6-64-5", "A6-241-3", "A7-50-1"],
+          x: "La pez se fleta hacia Castilla, Lisboa, Setúbal y Madeira. El Cabildo exige licencia para sacarla y persigue a quien la embarca sin ella. En la capa de protocolos notariales, este recorrido añade las escrituras de compraventa, pagos y fletes de pez." },
+        { t: "El monte paga la cuenta", y: "1498-1542", ids: ["A1-25", "A1-191", "A1-249", "A1-273", "A2-62-2", "A2-157-3", "A2-223-6", "A2-223-7", "A3-122-1", "A5-49-2", "A5-490-2", "A5-495-4", "A6-22-8", "A6-295-2", "A6-355-7"],
+          x: "Al mismo tiempo que los protocolos rebosan de pez, el Cabildo la prohíbe en los montes (1511), la vuelve a permitir con pinos caídos (1512) y se queja una y otra vez de los pinares destruidos, de los pegueros forasteros y de sus perros asilvestrados. En 1542, con la guerra contra Francia, la pez vale tanto que las pegueras se multiplican." },
+        { t: "La renta de la pez", y: "1511-1549", ids: ["A2-182-4", "A5-62-1", "A5-182-1", "A6-64-5", "A6-400-1", "A7-89-3", "A7-156-3", "A7-180-3", "A7-244-1"],
+          x: "El derecho sobre la pez se arrienda y es una de las rentas del Concejo: con ella se paga al médico y al maestro del agua." },
+      ] },
+    { id: 'peste1523', t: 'La isla cerrada contra la peste', y: '1521-1523', icono: '🛡️',
+      intro: 'Cuando llegan noticias de pestilencia, el Cabildo cierra la isla: guardas en cada puerto y caleta, cuarentenas y turnos entre todos los vecinos. En 1523 se apunta la lista completa de los 47 puestos de guarda, de lo alto de la Punta de Anaga a Benijo.',
+      pasos: [
+        { t: 'Un navío del cabo de Aguer', y: '1521', ids: ['A4-213-1'],
+          x: 'Un barco llega de un lugar donde «mueren de pestilencia» y fondea en el puerto de los Caballos. Se le da comida y se le manda marchar; nadie puede bajar a tierra ni acercarse a ellos, bajo pena de muerte.' },
+        { t: 'Guardas en todos los puertos', y: '1521', ids: ['A4-215-5'],
+          x: 'Se ponen guardas con salario en los puertos principales: Santa Cruz, Garachico, La Orotava, Buenavista, Tajo, Adeje, Güímar, San Andrés, Taganana y el Sauzal.' },
+        { t: 'Cuarentena en el puerto de los Caballos', y: '1523', ids: ['A4-373-3', 'A4-375-3', 'A4-377-3', 'A4-380-2'],
+          x: 'En 1523 vuelve el miedo. Se reparte la guarda de la costa, y los que llegan de Gran Canaria, entre ellos un médico, pasan la cuarentena en el puerto de los Caballos pagándose sus propios guardas. Un anciano pide que lo cambien de sitio porque el sereno de la noche le hace daño.' },
+        { t: 'Los 47 puestos', y: '1523', ids: ['A4-382-1'],
+          x: 'El 30 de marzo el Cabildo apunta todos los puestos, dos hombres en cada uno, recorriendo la costa en orden. Muchos llevan el nombre de un vecino (la caleta de Juan Bernal, la de Gonzalo Yanes, la de Martín Rodríguez) y hoy no se conservan: el mapa los sitúa por su lugar en la lista y lo indica en cada punto.' },
+        { t: 'Cada pueblo, su tramo', y: '1523', ids: ['A4-382-9'],
+          x: 'Mientras se empadronan los vecinos, cada pueblo guarda un tramo de costa. Icod, Daute y Adeje vigilan de Alcalá a San Marcos. La Orotava, el Realejo e Icod el Alto, de Santo Domingo al Peñol de Acentejo, y además el río de Adeje y Los Cristianos. Sauzal y Tacoronte llegan hasta el Puerto de la Madera, Taganana guarda sus caletas y Santa Cruz va del Bufadero al puerto de los Caballos. La ciudad se encarga de todo lo demás. Las líneas del mapa unen los puestos de cada tramo.' },
       ] },
   ];
   let recSel = -1, recPaso = -1;

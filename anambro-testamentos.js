@@ -11,7 +11,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'testamentos-guanches.json?v=20261210a';
+  const URL_DATA = 'testamentos-guanches.json?v=20261210e';
   const COLOR = '#8a4b1f';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos' };
@@ -72,7 +72,7 @@
     const g = DB.lugares[k];
     let h = '<div class="anTgPop"><b>' + esc(g.n) + '</b><div class="anTgPrec">📍 ' + esc(PREC[g.prec] || '') + (g.nota ? ': ' + esc(g.nota) : '') + '</div>';
     h += '<small>' + docs.length + ' documento' + (docs.length === 1 ? '' : 's') + ' nombra' + (docs.length === 1 ? '' : 'n') + ' este lugar:</small>';
-    h += docs.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')).map((d) => { const l = d.lugares.find((x) => x.k === k); return '<button type="button" class="anAcItem" data-tg-go="' + d.n + '"><b>' + esc(d.an || '') + '</b> · ' + esc(quien(d)) + (l && l.p ? ' <i>(' + esc(l.p) + ')</i>' : '') + '</button>'; }).join('');
+    h += docs.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')).map((d) => { const l = d.lugares.find((x) => x.k === k); return '<button type="button" class="anAcItem" data-tg-go="' + d.n + '"><b>' + esc(d.an || '') + '</b> · ' + esc(quien(d)) + (l && l.res ? ' 🏠' : '') + (l && l.p ? ' <i>(' + esc(l.p) + ')</i>' : '') + '</button>'; }).join('');
     return h + '<small class="anTgSrc">Testamentos de guanches, Fontes Rerum Canariarum 51 (IECan, 2017).</small></div>';
   }
 
@@ -86,7 +86,8 @@
     if (d.cita) h += '<p class="anTgCita">«' + esc(d.cita) + '»</p>';
     if (d.nota) h += '<p class="anTgNota">ℹ️ ' + esc(d.nota) + '</p>';
     if (d.personas.length) h += '<div class="anTgSec"><b>Personas</b><ul>' + d.personas.map((p) => '<li><b>' + esc(p.n) + '</b>' + (p.r ? ': ' + esc(p.r) : '') + '</li>').join('') + '</ul></div>';
-    if (d.lugares.length) h += '<div class="anTgSec"><b>Lugares</b><br>' + d.lugares.map((l) => { const g = DB.lugares[l.k] || {}; return g.lat != null ? '<button type="button" class="anAcChip" data-tg-lugar="' + esc(l.k) + '">📍 ' + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</button>' : '<span class="anAcChip anTgOff" title="' + (g.prec === 'fuera' ? 'fuera de Tenerife' : 'sin localizar') + '">' + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</span>'; }).join(' ') + '</div>';
+    if (d.lugares.length) h += '<div class="anTgSec"><b>Lugares</b><br>' + d.lugares.map((l) => { const g = DB.lugares[l.k] || {}; return g.lat != null ? '<button type="button" class="anAcChip" data-tg-lugar="' + esc(l.k) + '">' + (l.res ? '🏠 ' : '📍 ') + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</button>' : '<span class="anAcChip anTgOff" title="' + (g.prec === 'fuera' ? 'fuera de Tenerife' : 'sin localizar') + '">' + (l.res ? '🏠 ' : '') + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</span>'; }).join(' ') + '</div>';
+    if ((d.pnRel || []).length) h += '<div class="anTgSec"><b>En los protocolos notariales</b><br>' + d.pnRel.map((id) => '<button type="button" class="anAcChip" data-pn-go="' + esc(id) + '">✒️ ' + esc(id) + '</button>').join(' ') + '</div>';
     if ((d.acuRel || []).length) h += '<div class="anTgSec"><b>En las actas del Cabildo</b><br>' + d.acuRel.map((id) => '<button type="button" class="anAcChip" data-ac-go="' + esc(id) + '">🏛️ ' + esc(id) + '</button>').join(' ') + '</div>';
     if ((d.cruces || []).length) {
       h += '<div class="anTgSec"><b>¿Aparece en otras fuentes?</b> <small>(propuestas, con su grado de confianza)</small>';
@@ -104,8 +105,11 @@
       sel = n; build();
       const box = $('testamentosDetalle'); if (box) { box.hidden = false; box.innerHTML = ficha(d); }
       W('open', 'testamentosFicha');
+      // la residencia del otorgante manda: si se conoce, el mapa se centra en ella
+      const rr = d.lugares.map((l) => l.res && DB.lugares[l.k]).find((g) => g && g.lat != null);
       const pts = d.lugares.map((l) => DB.lugares[l.k]).filter((g) => g && g.lat != null).map((g) => [g.lat, g.lon]);
-      if (pts.length) try { map.fitBounds(L.latLngBounds(pts).pad(0.4), { maxZoom: 14 }); } catch (e) { }
+      if (rr) try { map.setView([rr.lat, rr.lon], Math.max(map.getZoom(), 12)); } catch (e) { }
+      else if (pts.length) try { map.fitBounds(L.latLngBounds(pts).pad(0.4), { maxZoom: 14 }); } catch (e) { }
     });
   }
 
