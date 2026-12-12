@@ -16,7 +16,7 @@
 .anTgNuevo{color:#2e7d32;font-weight:600}.anTgOff{opacity:.6;cursor:default}.anTgSrc{display:block;margin-top:8px;color:#666;font-size:11px}
 .anTgPop button{display:block;width:100%;text-align:left}.anTgPrec{font-size:11px;color:#555;margin:2px 0 4px}
 .anTgYrs{display:flex;align-items:flex-end;gap:3px;height:80px;margin:4px 0}.anTgYrs div{display:flex;flex-direction:column;align-items:center;flex:1}.anTgYrs span{display:block;width:100%;background:#8a4b1f;border-radius:2px 2px 0 0}.anTgYrs small{font-size:9px}
-.anTgLin{margin:4px 0;font-size:12px}.anTgLin ul{margin:3px 0 0 14px;padding:0}.anTgLin li{margin:2px 0}.anTgPer{margin:4px 0;font-size:12px}
+.anTgLin{margin:4px 0;font-size:12px}.anTgLin ul{margin:3px 0 0 14px;padding:0}.anTgLin li{margin:2px 0}.anTgPer{margin:4px 0;font-size:12px}.anGpFicha{border-left:3px solid #8a5a2b;padding-left:6px}.anGpCert{font-size:11px;color:#555;white-space:nowrap}.anGpNota{margin:4px 0;font-size:12px;line-height:1.35}.anGpMen{list-style:none;margin:3px 0 0 0!important}.anGpMen li{margin:4px 0!important}
 </style>
 </head><body>
 <div id="map"></div>
@@ -108,6 +108,11 @@
       <h4 style="margin:0 0 5px">🌍 Un visor en expansión</h4>
       <p style="margin:0">ANAMBRO ya no es solo una herramienta de Geografía: la incorporación de cartografía histórica temporal permite utilizarlo también para <b>Historia Universal</b>, relacionando espacio, fronteras, entidades políticas y acontecimientos en distintos momentos históricos.</p>
     </div>
+    <div class="welcomeCard" style="margin:10px 0 12px;border-left:4px solid #9a6b2f">
+      <h4 style="margin:0 0 5px">📜 Una herramienta para investigar la Tenerife del siglo XVI</h4>
+      <p style="margin:0 0 6px">ANAMBRO reúne en un solo mapa las <b>datas</b> del repartimiento, los <b>acuerdos del Cabildo</b> (1497-1549), los <b>testamentos</b> de guanches, canarios, gomeros y herreños y los <b>protocolos notariales</b> de seis escribanos, todo ello publicado por el Instituto de Estudios Canarios. Cada documento se sitúa en el territorio, se resume con palabras propias y enlaza a su página exacta de la edición, y las personas se siguen de una fuente a otra en el catálogo «Personas en las fuentes».</p>
+      <p style="margin:0">Las fichas son una ayuda para encontrar y relacionar documentos; <b>no sustituyen a la edición</b>, que es la que debe citarse. La <a href="#" onclick="openMetodoFuentes();return false">nota de método</a> explica qué recoge cada fuente, cómo se identifica a las personas, qué significa cada grado de certeza y cómo citar.</p>
+    </div>
     <div class="welcomeGrid">
       <section class="welcomeCard featuredCanarias">
         <h4>🏝️ Canarias · qué puedes hacer</h4>
@@ -160,6 +165,9 @@
           <li><b>🗣️ Lenguas del mundo (nuevo):</b> unas 3.800 lenguas con su área actual y las lenguas de América y Australia antes del contacto europeo (Asher y Moseley · Glottography · Glottolog), familias lingüísticas, «¿Dónde se habla…?» por países (Unicode CLDR) y las variedades del español, con fichas y emisoras de radio para escucharlas.</li>
           <li><b>Repartimiento de Tenerife:</b> las datas con las que se repartieron tierras y aguas tras la conquista, situadas en el mapa con su resumen, un fragmento del documento y el enlace a la edición del Instituto de Estudios Canarios (Serra Ràfols, 1978; Moreno Fuentes, 1988). Ya está toda la isla, con un gráfico de beneficiarios por origen.</li>
           <li><b>Acuerdos del Cabildo de Tenerife:</b> unos 4.200 acuerdos de los siete tomos editados del Cabildo (1497-1549; no se conservan los libros de 1533 a 1538): dehesas, montes, aguas y puertos en el mapa, y en una crónica lo que no tiene lugar (guanches, gomeros, esclavos, piratas y atalayas, epidemias, fiestas, cargos…). Cada uno con resumen, fragmento y cita de la edición del Instituto de Estudios Canarios (Serra Ràfols, De la Rosa, Marrero, Padrón y Rivero, 1949-1998).</li>
+          <li><b>Testamentos de naturales:</b> 356 testamentos y codicilos de guanches (1505-1559) y de canarios, gomeros y herreños (1506-1592) de las ediciones de L. Tabares de Nava y L. Santana (IECan, 2017 y 2018): dónde vivían, dónde pedían enterrarse, sus bienes, sus deudas y sus familias, con cada documento enlazado a su página del PDF.</li>
+          <li><b>Protocolos notariales de Tenerife:</b> 8.687 escrituras de seis libros de escribanos (Juan Ruiz de Berlanga, 1507-1508; Hernán Guerra, 1508-1510 y 1510-1511; Alonso Gutiérrez, 1520-1521; Juan Márquez, 1521-1524; Hernán González, 1534-1535): ventas, deudas, dotes, fletes, libertades de esclavos, pez, azúcar y ganado, en el mapa y con buscador.</li>
+          <li><b>Personas en las fuentes:</b> más de 6.000 fichas personales que cruzan las actas del Cabildo, las datas, los testamentos y los protocolos, con el grado de certeza de cada identificación. Antes de usarlas para investigar, lee la <a href="#" onclick="openMetodoFuentes();return false">nota de método</a>.</li>
           <li><b>Historia Universal:</b> fronteras políticas históricas por año (Cliopatria) con ficha de cada entidad (quién reina, capital, moneda, escudo y bandera, según Wikidata, y qué pasó ese año, según Wikipedia) y acontecimientos históricos geolocalizados sincronizados con el tiempo.</li>
           <li><b>Mapas políticos y mudos:</b> mundo completo y países de Europa, América del Norte, América del Sur, África, Asia y Oceanía; también regiones/subdivisiones de países concretos.</li>
           <li><b>Juego territorial:</b> los mismos ámbitos continentales y mundial, además de subdivisiones administrativas de países.</li>
@@ -470,14 +478,14 @@
 <div data-anwin="acuerdosGrafico" data-anwin-group="acuerdos" data-anwin-title="📊 ¿De qué hablaba el Cabildo?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="acuerdosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
 <div data-anwin="acuerdosFicha" data-anwin-group="acuerdos" data-anwin-title="📜 Ficha del acuerdo" data-anwin-nobtn data-anwin-auto="acuerdosDetalle" data-anwin-w="400" data-anwin-h="440" data-anwin-x="590" data-anwin-y="180" hidden><div id="acuerdosDetalle" hidden></div></div>
 </div></details>
-<details class="layerSubcategory" id="testamentosBlock"><summary>⚱️ Testamentos de guanches</summary>
-<label><input id="testamentosCheck" type="checkbox"/> <b>Testamentos de guanches</b> <small>(1505-1559)</small></label>
+<details class="layerSubcategory" id="testamentosBlock"><summary>⚱️ Testamentos de naturales</summary>
+<label><input id="testamentosCheck" type="checkbox"/> <b>Testamentos de guanches, canarios, gomeros y herreños</b> <small>(1505-1592)</small></label>
 <div class="layerSubBlock">
 <small>173 testamentos, codicilos y poderes de guanches y guanchas de Tenerife. Cada documento aparece en los lugares que nombra: dónde se otorga, dónde pide enterrarse, dónde tiene su ganado o sus tierras. Hay intérpretes de la lengua guanche, rescates de familiares esclavizados, guanches que van a Berbería y los hijos de los antiguos reyes. Las ventanas se abren sobre el mapa.</small>
 <div class="anWinBtnsGrid" data-anwin-btns="testamentos"></div>
 <small class="anPatLeg"><b>Precisión de la ubicación:</b><i style="background:#8a4b1f;border:1.5px solid #2b160a"></i>conocida<i style="background:#c9a58a;border:2px dashed #8a4b1f"></i>aproximada<i style="background:#fff;border:2px dotted #8a4b1f"></i>solo el pueblo</small><br>
 <small id="testamentosStatus"></small>
-<div data-anwin="testamentosBuscar" data-anwin-group="testamentos" data-anwin-title="⚱️ Testamentos de guanches · buscar y filtrar" data-anwin-btn="🔎 Buscar y filtrar" data-anwin-w="370" data-anwin-h="520" data-anwin-x="205" data-anwin-y="180" hidden>
+<div data-anwin="testamentosBuscar" data-anwin-group="testamentos" data-anwin-title="⚱️ Testamentos de naturales · buscar y filtrar" data-anwin-btn="🔎 Buscar y filtrar" data-anwin-w="370" data-anwin-h="520" data-anwin-x="205" data-anwin-y="180" hidden>
 <div class="acuerdosFilters">
 <select id="testamentosFBloque"><option value="">Tema: todos</option></select>
 <select id="testamentosFSub" disabled><option value="">Subtema: elige antes un tema</option></select>
@@ -491,15 +499,15 @@
 <div id="testamentosList"></div>
 </div>
 <div data-anwin="testamentosRecorridos" data-anwin-group="testamentos" data-anwin-title="🧭 Recorridos por los testamentos" data-anwin-btn="🧭 Recorridos" data-anwin-w="400" data-anwin-h="560" data-anwin-x="225" data-anwin-y="200" hidden><div id="testamentosRec"></div></div>
-<div data-anwin="testamentosPersonasW" data-anwin-group="testamentos" data-anwin-title="👥 Personas y linajes" data-anwin-btn="👥 Personas" data-anwin-w="400" data-anwin-h="540" data-anwin-x="235" data-anwin-y="210" hidden>
+<div data-anwin="testamentosPersonasW" data-anwin-group="testamentos" data-anwin-title="👥 Personas en todas las fuentes" data-anwin-btn="👥 Personas" data-anwin-w="400" data-anwin-h="540" data-anwin-x="235" data-anwin-y="210" hidden>
 <input id="testamentosPQ" type="search" placeholder="Buscar una persona…" style="width:100%"/>
-<label><input id="testamentosPGu" type="checkbox"/> Solo las que el documento llama guanches</label>
+<label><input id="testamentosPGu" type="checkbox"/> Solo los que algún documento llama guanches</label>
 <div id="testamentosPersonas"></div></div>
 <div data-anwin="testamentosGrafico" data-anwin-group="testamentos" data-anwin-title="📊 ¿De qué hablan los testamentos?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="testamentosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
 <div data-anwin="testamentosFicha" data-anwin-group="testamentos" data-anwin-title="⚱️ Ficha del documento" data-anwin-nobtn data-anwin-auto="testamentosDetalle" data-anwin-w="420" data-anwin-h="480" data-anwin-x="590" data-anwin-y="180" hidden><div id="testamentosDetalle" hidden></div></div>
 </div></details>
 <details class="layerSubcategory" id="protocolosBlock"><summary>✒️ Protocolos notariales</summary>
-<label><input id="protocolosCheck" type="checkbox"/> <b>Protocolos notariales de Tenerife</b> <small>(Juan Ruiz de Berlanga, 1507-1508; Hernán Guerra, 1508-1511; Alonso Gutiérrez, 1520-1521)</small></label>
+<label><input id="protocolosCheck" type="checkbox"/> <b>Protocolos notariales de Tenerife</b> <small>(Juan Ruiz de Berlanga, 1507-1508; Hernán Guerra, 1508-1511; Alonso Gutiérrez, 1520-1521; Juan Márquez, 1521-1524; Hernán González, 1534-1535)</small></label>
 <div class="layerSubBlock">
 <small>Lo que se firmaba ante escribano: ventas de casas y tierras, arriendos de bueyes, partidos de cañas y de cabras, soldadas, fletes de azúcar, préstamos, cartas de libertad, testamentos. Cada escritura aparece en los lugares que nombra, clasificada con los mismos temas que las demás capas. Se irán sumando escribanos.</small>
 <div class="anWinBtnsGrid" data-anwin-btns="protocolos"></div>
@@ -521,9 +529,9 @@
 <div id="protocolosList"></div>
 </div>
 <div data-anwin="protocolosRecorridos" data-anwin-group="protocolos" data-anwin-title="🧭 Recorridos por las escrituras" data-anwin-btn="🧭 Recorridos" data-anwin-w="400" data-anwin-h="560" data-anwin-x="225" data-anwin-y="200" hidden><div id="protocolosRec"></div></div>
-<div data-anwin="protocolosPersonasW" data-anwin-group="protocolos" data-anwin-title="👥 Personas y guanches" data-anwin-btn="👥 Personas" data-anwin-w="420" data-anwin-h="540" data-anwin-x="235" data-anwin-y="210" hidden>
+<div data-anwin="protocolosPersonasW" data-anwin-group="protocolos" data-anwin-title="👥 Personas en todas las fuentes" data-anwin-btn="👥 Personas" data-anwin-w="420" data-anwin-h="540" data-anwin-x="235" data-anwin-y="210" hidden>
 <input id="protocolosPQ" type="search" placeholder="Buscar una persona…" style="width:100%"/>
-<label><input id="protocolosPGu" type="checkbox"/> Solo guanches</label>
+<label><input id="protocolosPGu" type="checkbox"/> Solo los que algún documento llama guanches</label>
 <div id="protocolosPersonas"></div></div>
 <div data-anwin="protocolosGrafico" data-anwin-group="protocolos" data-anwin-title="📊 ¿Qué se firmaba ante el escribano?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="protocolosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
 <div data-anwin="protocolosFicha" data-anwin-group="protocolos" data-anwin-title="✒️ Ficha de la escritura" data-anwin-nobtn data-anwin-auto="protocolosDetalle" data-anwin-w="420" data-anwin-h="480" data-anwin-x="590" data-anwin-y="180" hidden><div id="protocolosDetalle" hidden></div></div>
@@ -1131,6 +1139,9 @@
   <details open><summary>🇪🇸 Cartografía y datos de España</summary>
     <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Las datas de Tenerife: E. Serra Ràfols (Libros I a IV de datas originales, 1978) y F. Moreno Fuentes (Libro V de datas originales, 1988).<br><small>ANAMBRO resume cada data con palabras propias, cita un fragmento breve, indica el número de data y la página, y enlaza a la edición digital de la Biblioteca Virtual del IECan, donde puede consultarse el texto completo. Los topónimos actuales proceden del Nomenclátor Geográfico Básico de España (IGN/CNIG). Las áreas son reconstrucciones aproximadas; las identificaciones que no constan en el documento ni en la edición se marcan como hipótesis, con sus evidencias.</small><br><small><b>Superficies orientativas:</b> 1 fanega de tierra de Tenerife = 1.600 brazas cuadradas (Bandini, 1816) ≈ 0,45 ha; 1 cahíz = 12 fanegas ≈ 5,4 ha. Muchas datas usan fanegas «de sembradura», de superficie variable. Véanse M. Lobo Cabrera, <i>Monedas, pesas y medidas en Canarias en el siglo XVI</i> (1989), y J. M. González Rodríguez, «Consideraciones sobre algunas antiguas medidas canarias», <i>Anuario de Estudios Atlánticos</i>, 57 (2011).</small><br><a href="https://hdiecan.org/biblioteca-virtual-iecan/" target="_blank" rel="noopener">Biblioteca Virtual del IECan</a></div>
     <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Acuerdos del Cabildo de Tenerife I (1497-1507), edición y estudio de E. Serra Ràfols (Fontes IV, 1949; 2.ª ed., 1996); II (1508-1513), E. Serra Ràfols y L. de la Rosa (Fontes V, 1952; 2.ª ed., 1996); III (1514-1518), E. Serra Ràfols y L. de la Rosa (Fontes XIII, 1965); IV (1518-1525), E. Serra Ràfols y L. de la Rosa (Fontes XVI, 1970); V (1525-1533), L. de la Rosa Olivera y M. Marrero Rodríguez (Fontes XXVI, 1986); VI (1538-1544), M. Marrero, M. Padrón y B. Rivero (Fontes XXXVI, 1998); VII (1545-1549), M. Marrero, M. Padrón y B. Rivero (Fontes XXXVIII, 2000).<br><small>ANAMBRO resume cada acuerdo con palabras propias (en los tomos II a V, sobre el extracto de los editores; en el VI y el VII, sobre la transcripción literal), cita un fragmento breve del acta, indica el número de acuerdo y la página, y sitúa los lugares citados con el Nomenclátor Geográfico Básico de España (IGN/CNIG); las ubicaciones dudosas se marcan como hipótesis.</small></div>
+    <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Testamentos: L. Tabares de Nava y Marín y L. Santana Rodríguez, <i>Testamentos de guanches (1505-1550)</i> (Fontes 51, 2017) y <i>Testamentos de canarios, gomeros y herreños (1506-1550)</i> (Fontes 53, 2018).<br><small>ANAMBRO resume cada testamento con palabras propias, cita un fragmento breve, indica el número o código del documento y enlaza a su página de la edición digital. Las fichas automáticas llevan el aviso 🤖.</small><br><a href="https://hdiecan.org/wp-content/uploads/tainacan-items/5/9069/TABARES-DE-NAVA-SANTANA-2017Testamentos-de-guanches.pdf" target="_blank" rel="noopener">Testamentos de guanches (PDF)</a> · <a href="https://hdiecan.org/wp-content/uploads/tainacan-items/5/9107/TABARES-DE-NAVA-SANTANA-2018-Testamentos-de-Canarios.pdf" target="_blank" rel="noopener">Testamentos de canarios, gomeros y herreños (PDF)</a></div>
+    <div class="sourceItem sourceOk"><b>Instituto de Estudios Canarios · Fontes Rerum Canariarum</b> · Protocolos notariales: M. Marrero Rodríguez, <i>Extractos del protocolo de Juan Ruiz de Berlanga (1507-1508)</i> (Fontes XVIII, 1974); E. González Yanes y M. Marrero Rodríguez, <i>Extractos de los protocolos del escribano Hernán Guerra (1508-1510)</i> (Fontes VII, 1958); F. J. Clavijo Hernández, <i>Protocolos de Hernán Guerra (1510-1511)</i> (Fontes XXIII, 1980); M. Lobo Cabrera, <i>Protocolos de Alonso Gutiérrez (1520-1521)</i> (Fontes XXII, 1979); B. Rivero Suárez, <i>Protocolos de Juan Márquez (1521-1524)</i> (Fontes XXXIII, 1992); E. Alfaro Hardisson, <i>Protocolos de Hernán González (1534-1535)</i> (Fontes XXXVII, 2000). Coediciones del Instituto de Estudios Canarios y, según el volumen, del Aula de Cultura del Cabildo de Tenerife.<br><small>ANAMBRO resume cada escritura con palabras propias a partir del extracto de los editores e indica el libro, el número y la página, con enlace a la edición digital. Muchas escrituras de trámite (poderes, obligaciones) tienen una ficha breve automática, marcada con 🤖.</small><br><a href="https://hdiecan.org/biblioteca-virtual-iecan/" target="_blank" rel="noopener">Biblioteca Virtual del IECan</a></div>
+    <div class="sourceItem sourceOk"><b>ANAMBRO · Personas en las fuentes</b> · catálogo de personas elaborado por ANAMBRO cruzando las datas, los acuerdos del Cabildo, los testamentos y los protocolos anteriores.<br><small>Elaboración propia. Cada ficha enumera sus menciones con el documento de origen e indica su grado de certeza; véase la nota de método.</small></div>
     <div class="sourceItem sourceOk"><b>IGN / CNIG</b> · MTN, PNOA, IGN Base, NGBE, CartoCiudad, límites, MDT25 y servicios IDEE de elevación.<br><small>ANAMBRO utiliza MDT25 / servicios de elevación IGN-CNIG para altitudes y perfiles en España y Canarias. Licencia de uso compatible con CC BY 4.0; los productos derivados mantienen la atribución al IGN/CNIG y no sugieren respaldo institucional.</small><br><a href="https://www.ign.es/web/politica-datos" target="_blank" rel="noopener">Política de datos IGN</a></div>
     <div class="sourceItem sourceOk"><b>AEMET · Agencia Estatal de Meteorología</b> · valores climatológicos normales 1991–2020 de las estaciones de España y Canarias (AEMET OpenData): temperaturas, precipitación, días de lluvia, insolación y humedad.<br><small>© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma. ANAMBRO solo incluye las estaciones con los 12 meses de temperatura y precipitación calculados por AEMET.</small><br><a href="https://opendata.aemet.es" target="_blank" rel="noopener">AEMET OpenData</a> · <a href="https://www.aemet.es/es/nota_legal" target="_blank" rel="noopener">Nota legal</a></div>
     <div class="sourceItem sourceOk"><b>Cabildo de Tenerife · red agrometeorológica AgroCabildo</b> · datos diarios de temperatura, precipitación y humedad de sus estaciones de Tenerife, con los que ANAMBRO calcula normales provisionales 1991–2020 (solo con los años disponibles dentro del periodo).<br><small>Datos abiertos del Cabildo de Tenerife, CC BY 4.0.</small><br><a href="https://datos.tenerife.es" target="_blank" rel="noopener">datos.tenerife.es</a></div>
@@ -1214,6 +1225,38 @@
     <div class="sourceItem"><b>tz-lookup</b> · MIT · zona horaria de cada punto.</div>
   </details>
 
+  <details id="metodoFuentes"><summary>📐 Nota de método · fuentes históricas de Tenerife y «Personas en las fuentes»</summary>
+    <div class="sourceItem">
+      <p><b>1. Qué recoge.</b> Las capas históricas de Tenerife trabajan sobre ediciones publicadas por el Instituto de Estudios Canarios, citadas arriba, y no sobre los manuscritos originales:</p>
+      <ul>
+        <li><b>Datas del repartimiento</b> (1.994): Libros I a V de datas originales.</li>
+        <li><b>Acuerdos del Cabildo</b> (4.280): tomos I a VII, 1497-1549. No se conservan los libros de 1533 a 1538.</li>
+        <li><b>Testamentos</b> (356): guanches, 1505-1559, y canarios, gomeros y herreños, 1506-1592.</li>
+        <li><b>Protocolos notariales</b> (8.687): seis libros de escribanos entre 1507 y 1535.</li>
+      </ul>
+      <p>Lo que no está en esas ediciones no está en ANAMBRO.</p>
+      <p><b>2. Cómo se trata cada documento.</b> Cada documento conserva su número o código en la edición y la página, con enlace al PDF de la Biblioteca Virtual del IECan. El resumen está redactado con palabras propias y solo se citan fragmentos breves entre comillas. Los lugares se sitúan con el Nomenclátor Geográfico Básico de España (IGN/CNIG); cuando la ubicación es una deducción y no la da el documento, se marca como hipótesis o como área aproximada. En los protocolos y en parte de los testamentos, muchas escrituras de trámite tienen una <b>ficha breve automática</b>, generada a partir del extracto y marcada con 🤖. Es correcta en lo esencial, pero no recoge los detalles, que hay que leer en la edición.</p>
+      <p><b>3. Cómo se identifica a las personas.</b> Se recogen todas las personas nombradas en los documentos. Se agrupan las menciones de la misma persona entre fuentes y se separan los homónimos cuando los documentos lo permiten. Los criterios son:</p>
+      <ul>
+        <li>No se da por supuesto nada que no digan los documentos.</li>
+        <li>No se atribuye una mención a alguien solo por el nombre: hubo varios Pedro de Lugo, varias María Fernández guanchas y varios Juan de las Casas.</li>
+        <li>El origen (guanche, canario, gomero, portugués, morisco, negro…) solo se indica cuando lo dice el documento.</li>
+        <li>No se descarta que un guanche ocupara un cargo o tuviera bienes importantes.</li>
+        <li>Las variantes de grafía y las erratas de lectura de las ediciones se unifican cuando son evidentes («Hernández/Fernández», «Bartolorné» por «Bartolomé»…).</li>
+        <li>Las identificaciones aportadas por el autor figuran como tales.</li>
+      </ul>
+      <p><b>4. Grados de certeza.</b> Cada ficha indica el suyo. Solo las dos primeras han pasado por una lectura documento a documento:</p>
+      <ul>
+        <li><b>✔ revisada:</b> identificación comprobada leyendo los documentos uno a uno.</li>
+        <li><b>✔? revisada (probable):</b> revisada, pero la identificación entre documentos es probable y no segura; la nota explica por qué.</li>
+        <li><b>· una mención:</b> la persona aparece en un solo documento; la ficha se genera de forma automática.</li>
+        <li><b>◐ separada por sus rasgos:</b> menciones de un nombre corriente que el documento acompaña del mismo oficio, origen, vecindad o parentesco; la separación se hace de forma automática y no se ha revisado a mano.</li>
+        <li><b>? sin identificar</b> (la ficha lleva «sin datos para identificar» en el nombre): menciones de un nombre corriente en las que el documento no da ningún rasgo que permita distinguirlas; no deben tomarse como una sola persona.</li>
+      </ul>
+      <p><b>5. Límites.</b> Los extractos de las ediciones ya son resúmenes del original, y algunos textos digitalizados contienen erratas de lectura óptica. Un documento puede omitir el origen o el oficio de quien sí lo tenía. Las fichas son una herramienta para encontrar y relacionar documentos, no una conclusión: ante cualquier dato que vaya a usarse en un trabajo, compruébese siempre en la edición y, si es posible, en el original del archivo.</p>
+      <p><b>6. Cómo citar.</b> Lo que debe citarse es siempre la edición, con el número del documento y la página; por ejemplo: <i>B. Rivero Suárez, Protocolos de Juan Márquez (1521-1524), doc. 1301, pág. …</i>. Si se quiere reconocer el uso de ANAMBRO para localizar o relacionar los documentos: <i>ANAMBRO. Visor cartográfico educativo, de Aarón Rodríguez González, capa «…» o ficha «…» de «Personas en las fuentes» (consulta: día/mes/año)</i>.</p>
+    </div>
+  </details>
   <div class="sourcesLegalNote"><b>Principio de ANAMBRO:</b> integrar y transformar datos con atribución, enlazar a la fuente original y no redistribuir fotografías de derechos inciertos. El carácter educativo y sin ánimo de lucro no sustituye las condiciones particulares de cada licencia.</div>
   <button class="action" style="width:100%;margin-top:8px" onclick="closePanels()">Cerrar</button>
 </div>
@@ -1630,11 +1673,19 @@ function toggleLegend(){
 })();
 </script>
 <script src="anambro-perfil.js?v=20261126a"></script>
-<script src="anambro-historia-comun.js?v=20261212b"></script>
+<script src="anambro-historia-comun.js?v=20261212d"></script>
 <script src="anambro-datas.js?v=20261210c"></script>
-<script src="anambro-acuerdos.js?v=20261212b"></script>
-<script src="anambro-testamentos.js?v=20261210h"></script>
-<script src="anambro-protocolos.js?v=20261210h"></script>
-<script src="anambro-patrimonio.js?v=20261212b"></script>
+<script src="anambro-acuerdos.js?v=20261212i"></script>
+<script src="anambro-personas.js?v=20261212ze"></script>
+<script src="anambro-testamentos.js?v=20261212n"></script>
+<script src="anambro-protocolos.js?v=20261212o"></script>
+<script src="anambro-patrimonio.js?v=20261212i"></script>
+<script>
+function openMetodoFuentes(){
+  try{ if(typeof toggleWelcome==='function') toggleWelcome(false); }catch(_){}
+  try{ openSourcesPanel(); }catch(_){}
+  setTimeout(function(){ var d=document.getElementById('metodoFuentes'); if(d){ d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } }, 250);
+}
+</script>
 </body>
 </html>

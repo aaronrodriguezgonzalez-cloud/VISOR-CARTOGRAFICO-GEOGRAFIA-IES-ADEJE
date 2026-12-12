@@ -1,4 +1,4 @@
-/* ANAMBRO · Testamentos de guanches (1505-1559)
+/* ANAMBRO · Testamentos de guanches (1505-1559) y de canarios, gomeros y herreños (1506-1560)
    173 documentos (testamentos, codicilos, poderes para testar) otorgados por guanches y guanchas de Tenerife.
    Cada documento va en los lugares que nombra (dónde se otorga, dónde pide enterrarse, dónde tiene ganado o tierras).
    Usa la misma jerarquía de temas y las mismas ventanas flotantes que el resto de capas de historia de Canarias.
@@ -11,10 +11,10 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'testamentos-guanches.json?v=20261210h';
+  const URL_DATA = 'testamentos-guanches.json?v=20261212n';
   const COLOR = '#8a4b1f';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
-  const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos' };
+  const GENTES = { gu: 'guanches', ca: 'canarios', go: 'gomeros', he: 'herreños', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos' };
   const CONF = { segura: 'segura', probable: 'probable', 'solo el nombre': 'solo coincide el nombre' };
   let DB = null, loading = null, layer = null, controls = false;
   let sel = null, recSel = -1, recPaso = -1, soloNs = null;
@@ -73,17 +73,18 @@
     let h = '<div class="anTgPop"><b>' + esc(g.n) + '</b><div class="anTgPrec">📍 ' + esc(PREC[g.prec] || '') + (g.nota ? ': ' + esc(g.nota) : '') + '</div>';
     h += '<small>' + docs.length + ' documento' + (docs.length === 1 ? '' : 's') + ' nombra' + (docs.length === 1 ? '' : 'n') + ' este lugar:</small>';
     h += docs.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')).map((d) => { const l = d.lugares.find((x) => x.k === k); return '<button type="button" class="anAcItem" data-tg-go="' + d.n + '"><b>' + esc(d.an || '') + '</b> · ' + esc(quien(d)) + (l && l.res ? ' 🏠' : '') + (l && l.p ? ' <i>(' + esc(l.p) + ')</i>' : '') + '</button>'; }).join('');
-    return h + '<small class="anTgSrc">Testamentos de guanches, Fontes Rerum Canariarum 51 (IECan, 2017).</small></div>';
+    return h + '<small class="anTgSrc">Testamentos de guanches (FRC 51, IECan, 2017) y Testamentos de canarios, gomeros y herreños (FRC 53, IECan, 2018).</small></div>';
   }
 
   /* ---------- ficha ---------- */
   function ficha(d) {
     const T = HT();
-    let h = '<div class="anTgFicha"><div class="anTgNum">Documento ' + d.n + ' · ' + esc(d.fechaTxt) + (d.lugarOt ? ' · ' + esc(d.lugarOt) : '') + '</div>';
+    let h = '<div class="anTgFicha"><div class="anTgNum">Documento ' + (d.cod ? esc(d.cod) + ' · Testamentos de canarios, gomeros y herreños' : d.n) + ' · ' + esc(d.fechaTxt) + (d.lugarOt ? ' · ' + esc(d.lugarOt) : '') + '</div>';
     h += '<b class="anTgTit">' + esc(d.titulo) + '</b>';
     if (T) h += '<div class="anTgChips">' + T.chipsHTML(d.subtemas, d.bloques) + '</div>';
     h += '<p>' + esc(d.resumen) + '</p>';
     if (d.cita) h += '<p class="anTgCita">«' + esc(d.cita) + '»</p>';
+    if (d.auto) h += '<p class="anTgNota">🤖 Ficha breve, hecha de forma automática a partir del título, la cláusula de sepultura y las personas del documento. Para el detalle, abre el PDF.</p>';
     if (d.nota) h += '<p class="anTgNota">ℹ️ ' + esc(d.nota) + '</p>';
     if (d.personas.length) h += '<div class="anTgSec"><b>Personas</b><ul>' + d.personas.map((p) => '<li><b>' + esc(p.n) + '</b>' + (p.r ? ': ' + esc(p.r) : '') + '</li>').join('') + '</ul></div>';
     if (d.lugares.length) h += '<div class="anTgSec"><b>Lugares</b><br>' + d.lugares.map((l) => { const g = DB.lugares[l.k] || {}; return g.lat != null ? '<button type="button" class="anAcChip" data-tg-lugar="' + esc(l.k) + '">' + (l.res ? '🏠 ' : '📍 ') + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</button>' : '<span class="anAcChip anTgOff" title="' + (g.prec === 'fuera' ? 'fuera de Tenerife' : 'sin localizar') + '">' + (l.res ? '🏠 ' : '') + esc(l.n) + (l.p ? ' · ' + esc(l.p) : '') + '</span>'; }).join(' ') + '</div>';
@@ -94,7 +95,7 @@
       h += d.cruces.map((c) => '<div class="anTgCruce c-' + (c.conf === 'segura' ? 's' : c.conf === 'probable' ? 'p' : 'n') + '"><button type="button" class="anAcChip" ' + (c.t === 'data' ? 'data-dt-go' : 'data-ac-go') + '="' + esc(c.id) + '">' + (c.t === 'data' ? '📜 data ' : '🏛️ ') + esc(c.id) + '</button> ' + esc((c.f || '').slice(0, 4)) + ' · <b>' + esc(c.quien) + '</b> · ' + esc(CONF[c.conf]) + ' <small>(' + esc(c.razon) + ')</small>' + (c.nuevo ? ' <span class="anTgNuevo">✚ guanche que la data no señala</span>' : '') + '</div>').join('');
       h += '</div>';
     }
-    h += '<small class="anTgSrc">' + esc(d.ref) + '. Edición: Tabares de Nava y Santana, <i>Testamentos de guanches</i>, Fontes Rerum Canariarum 51 (IECan, 2017)' + (d.pag ? ', p. ' + (d.pag - 1) : '') + '. <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el texto completo en el PDF ↗</a></small></div>';
+    h += '<small class="anTgSrc">' + esc(d.ref) + '. Edición: Tabares de Nava y Santana, ' + (d.libro === 'TC' ? '<i>Testamentos de canarios, gomeros y herreños</i>, Fontes Rerum Canariarum 53 (IECan, 2018)' : '<i>Testamentos de guanches</i>, Fontes Rerum Canariarum 51 (IECan, 2017)') + (d.pag ? ', p. ' + (d.pag - 1) : '') + '. <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el texto completo en el PDF ↗</a></small></div>';
     return h;
   }
   function goTo(n) {
@@ -132,7 +133,7 @@
     const L2 = lista().slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || a.n - b.n);
     $('testamentosCount').textContent = L2.length + ' de ' + DB.docs.length + ' documentos' + (soloNs ? ' (recorrido)' : '');
     let yr = null, h = '';
-    L2.forEach((d) => { if (d.an !== yr) { yr = d.an; h += '<div class="anAcYr">' + (yr || 's. f.') + '</div>'; } h += '<button type="button" class="anAcItem' + (d.n === sel ? ' on' : '') + '" data-tg-go="' + d.n + '"><span style="background:' + COLOR + '"></span><b>' + d.n + '. ' + esc(quien(d)) + '</b> · ' + esc(corto(d.resumen, 110)) + '</button>'; });
+    L2.forEach((d) => { if (d.an !== yr) { yr = d.an; h += '<div class="anAcYr">' + (yr || 's. f.') + '</div>'; } h += '<button type="button" class="anAcItem' + (d.n === sel ? ' on' : '') + '" data-tg-go="' + d.n + '"><span style="background:' + COLOR + '"></span><b>' + (d.cod || d.n) + '. ' + esc(quien(d)) + '</b> · ' + esc(corto(d.resumen, 110)) + '</button>'; });
     box.innerHTML = h || '<small>Ningún documento con estos filtros.</small>';
   }
   function renderChart() {
@@ -151,13 +152,14 @@
     const box = $('testamentosPersonas'); if (!box || !DB) return;
     const q = nq(($('testamentosPQ') || {}).value || '');
     const sg = ($('testamentosPGu') || {}).checked;
-    let h = '';
+    let h = window.AnPersonas ? window.AnPersonas.html(q, sg, renderPersonas) : '';
+    if (q) h += '<div class="anTgSec"><b>👥 Solo en los testamentos</b></div>';
     if (!q) {
       h += DB.linajes.map((g) => '<details class="anTgLin" open><summary><b>👑 ' + esc(g.t) + '</b></summary>' + (g.x ? '<small>' + esc(g.x) + '</small>' : '') + '<ul>' + g.m.map((m) => '<li><b>' + esc(m.n) + '</b>: ' + esc(m.r) + ' ' + (m.docs || []).map((n) => '<button type="button" class="anAcChip" data-tg-go="' + n + '">doc. ' + n + '</button>').join(' ') + ' ' + (m.acu || []).map((id) => '<button type="button" class="anAcChip" data-ac-go="' + esc(id) + '">🏛️ ' + esc(id) + '</button>').join(' ') + '</li>').join('') + '</ul></details>').join('');
       h += '<small>Escribe un nombre para buscar entre las ' + DB.personas.length + ' personas que aparecen en los documentos.</small>';
     } else {
       const P = DB.personas.filter((p) => nq(p.n).includes(q) && (!sg || p.gu)).slice(0, 150);
-      h += P.map((p) => '<div class="anTgPer"><b>' + esc(p.n) + '</b> ' + p.d.map(([n, r]) => '<button type="button" class="anAcChip" data-tg-go="' + n + '" title="' + esc(r) + '">' + n + ' · ' + esc(corto(r, 34)) + '</button>').join(' ') + '</div>').join('') || '<small>Nadie con ese nombre.</small>';
+      h += P.map((p) => '<div class="anTgPer"><b>' + esc(p.n) + '</b> ' + p.d.map(([n, r]) => '<button type="button" class="anAcChip" data-tg-go="' + n + '" title="' + esc(r) + '">' + ((DB.byN.get(+n) || {}).cod || n) + ' · ' + esc(corto(r, 34)) + '</button>').join(' ') + '</div>').join('') || '<small>Nadie con ese nombre.</small>';
     }
     box.innerHTML = h;
   }
@@ -173,7 +175,7 @@
     const r = R[recSel], P = r.pasos, p = P[recPaso];
     let h = '<div class="anAcRecNav"><button type="button" class="anAcChip" data-tg-rec="' + (recPaso - 1) + '"' + (recPaso ? '' : ' disabled') + '>◀</button> <b>' + r.icono + ' ' + esc(r.t) + ' · paso ' + (recPaso + 1) + ' de ' + P.length + '</b> <button type="button" class="anAcChip" data-tg-rec="' + (recPaso + 1) + '"' + (recPaso < P.length - 1 ? '' : ' disabled') + '>▶</button> <button type="button" class="anAcChip" data-tg-rec="fin">Salir</button></div>';
     h += '<div class="anAcRecT">' + esc(p.t) + ' <small>(' + esc(p.y) + ')</small></div><div class="anAcRecX">' + esc(p.x) + '</div>';
-    h += '<div class="anAcRecL"><small><b>Los documentos de este paso</b> (toca uno para leer la ficha):</small>' + p.ns.map((n) => DB.byN.get(n)).filter(Boolean).map((d) => '<button type="button" class="anAcItem" data-tg-go="' + d.n + '"><span style="background:' + COLOR + '"></span><b>' + d.n + '. ' + esc(quien(d)) + '</b> · ' + esc(d.fechaTxt) + ' · ' + esc(corto(d.resumen, 100)) + '</button>').join('') + ((p.acu || []).length ? '<small><b>En las actas:</b></small> ' + p.acu.map((id) => '<button type="button" class="anAcChip" data-ac-go="' + esc(id) + '">🏛️ ' + esc(id) + '</button>').join(' ') : '') + '</div>';
+    h += '<div class="anAcRecL"><small><b>Los documentos de este paso</b> (toca uno para leer la ficha):</small>' + p.ns.map((n) => DB.byN.get(n)).filter(Boolean).map((d) => '<button type="button" class="anAcItem" data-tg-go="' + d.n + '"><span style="background:' + COLOR + '"></span><b>' + (d.cod || d.n) + '. ' + esc(quien(d)) + '</b> · ' + esc(d.fechaTxt) + ' · ' + esc(corto(d.resumen, 100)) + '</button>').join('') + ((p.acu || []).length ? '<small><b>En las actas:</b></small> ' + p.acu.map((id) => '<button type="button" class="anAcChip" data-ac-go="' + esc(id) + '">🏛️ ' + esc(id) + '</button>').join(' ') : '') + '</div>';
     h += '<div class="anAcRecDots">' + P.map((x, i) => '<button type="button" title="' + esc(x.t) + '" class="anAcRecDot' + (i === recPaso ? ' on' : '') + '" data-tg-rec="' + i + '"></button>').join('') + '</div>';
     box.innerHTML = h;
   }
@@ -207,7 +209,7 @@
     ck.addEventListener('change', (e) => {
       if (e.target.checked) {
         $('testamentosStatus').textContent = 'Cargando los testamentos…';
-        load().then(() => { initControls(); build(); $('testamentosStatus').textContent = DB.docs.length + ' documentos, de 1505 a 1559.'; if (!(window.AnWin && ['testamentosBuscar', 'testamentosRecorridos', 'testamentosGrafico', 'testamentosPersonasW'].some((w) => window.AnWin.isOpen(w)))) W('open', 'testamentosBuscar'); try { if (!map.getBounds().intersects(L.latLngBounds([28.0, -16.9], [28.6, -16.1]))) map.fitBounds([[28.02, -16.92], [28.58, -16.12]]); } catch (er) { } })
+        load().then(() => { initControls(); build(); $('testamentosStatus').textContent = DB.docs.length + ' documentos, de ' + Math.min(...DB.docs.map((d) => d.an || 9999)) + ' a ' + Math.max(...DB.docs.map((d) => d.an || 0)) + '.'; if (!(window.AnWin && ['testamentosBuscar', 'testamentosRecorridos', 'testamentosGrafico', 'testamentosPersonasW'].some((w) => window.AnWin.isOpen(w)))) W('open', 'testamentosBuscar'); try { if (!map.getBounds().intersects(L.latLngBounds([28.0, -16.9], [28.6, -16.1]))) map.fitBounds([[28.02, -16.92], [28.58, -16.12]]); } catch (er) { } })
           .catch((er) => { $('testamentosStatus').textContent = 'No se pudieron cargar los testamentos (' + er.message + ').'; e.target.checked = false; });
       } else { if (layer) map.removeLayer(layer); W('closeGroup', 'testamentos'); }
     });

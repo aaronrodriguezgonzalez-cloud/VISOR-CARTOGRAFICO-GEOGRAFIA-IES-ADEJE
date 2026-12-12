@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'protocolos-notariales.json?v=20261210h';
+  const URL_DATA = 'protocolos-notariales.json?v=20261212o';
   const COLOR = '#2f6f6a';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos', po: 'portugueses', ca: 'canarios', go: 'gomeros', ex: 'otros extranjeros' };
@@ -97,7 +97,7 @@
       h += d.cruces.map((c) => { const at = c.t === 'data' ? 'data-dt-go' : c.t === 'testamento' ? 'data-tg-go' : 'data-ac-go'; const ic = c.t === 'data' ? '📜 data ' : c.t === 'testamento' ? '⚱️ testamento ' : '🏛️ '; return '<div class="anTgCruce c-' + (c.conf === 'segura' ? 's' : 'p') + '"><button type="button" class="anAcChip" ' + at + '="' + esc(c.id) + '">' + ic + esc(c.id) + '</button> ' + esc(String(c.f || '').slice(0, 4)) + ' · <b>' + esc(c.quien) + '</b> · ' + esc(CONF[c.conf] || c.conf) + ' <small>(' + esc(c.razon) + ')</small>' + (c.nuevo ? ' <span class="anTgNuevo">✚ guanche que la data no señala</span>' : '') + '</div>'; }).join('');
       h += '</div>';
     }
-    h += '<small class="anTgSrc">Archivo Histórico Provincial de Santa Cruz de Tenerife, protocolo de ' + esc(Lb.escribano || '') + ', ' + esc(d.fol) + '. Extracto en ' + esc(Lb.obra || '') + '. <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el extracto en el PDF (pág. ' + d.pag + ') ↗</a></small></div>';
+    h += '<small class="anTgSrc">Archivo Histórico Provincial de Santa Cruz de Tenerife, protocolo de ' + esc(Lb.escribano || '') + ', ' + esc(d.fol) + '. Extracto en ' + esc(Lb.obra || '') + '.' + (d.pdf ? ' <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el extracto en el PDF (pág. ' + d.pag + ') ↗</a>' : ' (pág. ' + d.pag + ' de la edición)') + '</small></div>';
     return h;
   }
   function goTo(id) {
@@ -156,7 +156,8 @@
     const box = $('protocolosPersonas'); if (!box || !DB) return;
     const q = nq(($('protocolosPQ') || {}).value || '');
     const sg = ($('protocolosPGu') || {}).checked;
-    let h = '';
+    let h = window.AnPersonas ? window.AnPersonas.html(q, sg, renderPersonas) : '';
+    if (q) h += '<div class="anTgSec"><b>👥 Solo en las escrituras</b> <small>(índice antiguo, sin separar homónimos)</small></div>';
     if (!q) {
       const N = DB.nuevos || [];
       h += '<div class="anTgLin"><b>🐐 Guanches en estas escrituras</b><br><small>Los que el documento llama guanches o «naturales de Tenerife». <b>Probable</b>: deducido de otros indicios; ver la razón.</small><ul>' + N.map((v) => '<li><b>' + esc(v.n) + '</b> <span class="anAcChip" style="border-color:' + (v.conf === 'seguro' ? '#2e7d32' : '#f9a825') + '">' + esc(v.conf) + '</span>' + (v.razon && v.conf !== 'seguro' ? ' <small>' + esc(v.razon) + '</small>' : '') + ' ' + v.docs.map(([id, r]) => '<button type="button" class="anAcChip" data-pn-go="' + esc(id) + '" title="' + esc(r) + '">' + esc(id) + '</button>').join(' ') + '</li>').join('') + '</ul></div>';
