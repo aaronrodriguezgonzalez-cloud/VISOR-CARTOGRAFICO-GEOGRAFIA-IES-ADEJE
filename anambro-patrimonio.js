@@ -7,7 +7,7 @@
   if (window.__anambroPatrimonio || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'patrimonio-acuerdos.json?v=20261210e';
+  const URL_DATA = 'patrimonio-acuerdos.json?v=20261212b';
   const SOURCE_TXT = 'Patrimonio citado en los Acuerdos del Cabildo de Tenerife I-VII (1497-1549), Fontes Rerum Canariarum, IECan';
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fTxt = (f) => { if (!f) return 's. f.'; const [y, m, d] = f.split('-').map(Number); return d + ' de ' + MESES[m - 1] + ' de ' + y; };
@@ -29,7 +29,7 @@
     let h = '<div class="anPat"><div class="anPatHead"><b>' + esc(e.nombre) + '</b></div><div class="anPatTipo" style="border-color:' + t.color + '">' + esc(t.nombre) + '</div>';
     h += '<div class="anPatPrec p-' + e.prec + '">📍 ' + esc(P.meta.precision[e.prec]) + (e.nota ? ': ' + esc(e.nota) : '') + '</div>';
     h += '<div class="anPatCount">' + e.n + ' documento' + (e.n === 1 ? '' : 's') + ' lo cita' + (e.n === 1 ? '' : 'n') + (e.desde !== e.hasta ? ', de ' + e.desde + ' a ' + e.hasta : ', en ' + e.desde) + ':</div><div class="anPatList" data-pat="' + esc(e.id) + '"><small>Cargando las fichas…</small></div>';
-    h += '<small class="anPatSrc">Fuentes: Acuerdos del Cabildo de Tenerife I-VII (1497-1549)' + ((e.datas || []).length ? ', Datas de Tenerife (Serra Ràfols, 1978; Moreno Fuentes, 1988)' : '') + ((e.prot || []).length ? ', protocolo de Juan Ruiz de Berlanga (Marrero, 1974)' : '') + ', Fontes Rerum Canariarum, Instituto de Estudios Canarios. Toca un documento para abrir su ficha.</small></div>';
+    h += '<small class="anPatSrc">Fuentes: Acuerdos del Cabildo de Tenerife I-VII (1497-1549)' + ((e.datas || []).length ? ', Datas de Tenerife (Serra Ràfols, 1978; Moreno Fuentes, 1988)' : '') + ((e.prot || []).length ? ', protocolos notariales de Juan Ruiz de Berlanga, Hernán Guerra y Alonso Gutiérrez' : '') + ', Fontes Rerum Canariarum, Instituto de Estudios Canarios. Toca un documento para abrir su ficha.</small></div>';
     return h;
   }
   function fillList(box, e) {

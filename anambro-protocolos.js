@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'protocolos-notariales.json?v=20261210e';
+  const URL_DATA = 'protocolos-notariales.json?v=20261210h';
   const COLOR = '#2f6f6a';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos', po: 'portugueses', ca: 'canarios', go: 'gomeros', ex: 'otros extranjeros' };

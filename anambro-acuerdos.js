@@ -7,7 +7,7 @@
   if (window.__anambroAcuerdos || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'acuerdos-tenerife.json?v=20261210f';
+  const URL_DATA = 'acuerdos-tenerife.json?v=20261212b';
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const SOURCE_TXT = 'Acuerdos del Cabildo de Tenerife I-VII (1497-1549), ed. E. Serra Ràfols, L. de la Rosa, M. Marrero, M. Padrón y B. Rivero, Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
@@ -77,7 +77,7 @@
   function lugarHTML(k) {
     const g = DB.lugares[k];
     const acs = g.acuerdos.map((id) => DB.byId.get(id)).filter((a) => a && passes(a)).sort((x, y) => (y.id === selAcuerdo) - (x.id === selAcuerdo) || (x.fecha || '').localeCompare(y.fecha || ''));
-    let h = '<div class="anAcLugar"><div class="anAcHead"><b>🏛️ ' + esc(g.nombre) + '</b>' + (g.hip ? ' <span class="anAcTag anAcHyp">ubicación con hipótesis</span>' : '') + '</div>';
+    let h = '<div class="anAcLugar"><div class="anAcHead"><b>🏛️ ' + esc(g.nombre) + '</b>' + (g.hip ? ' <span class="anAcTag anAcHyp">ubicación con hipótesis</span>' : (g.base === 'limites' ? ' <span class="anAcTag">área aproximada, de límites imprecisos</span>' : '')) + '</div>';
     if (g.actual) h += '<small>Hoy: ' + esc(g.actual) + (g.municipios && g.municipios.length ? ' · ' + esc(g.municipios.join(', ')) : '') + '</small>';
     if (g.ev && g.ev.length) h += '<div class="anAcEv"><b>' + (g.hip ? 'Evidencias' : 'Nota') + ':</b><ul>' + g.ev.map((e) => '<li>' + esc(e) + '</li>').join('') + '</ul></div>';
     h += '<div class="anAcCount">' + acs.length + ' acuerdo' + (acs.length === 1 ? '' : 's') + ' lo cita' + (acs.length === 1 ? '' : 'n') + (acs.length < g.acuerdos.length ? ' con los filtros actuales (de ' + g.acuerdos.length + ')' : '') + ':</div>';
@@ -103,7 +103,7 @@
     for (const k of order) {
       const n = countFor(k); if (!n) continue;
       const g = DB.lugares[k], c = colorFor(k), sel = k === selLugar;
-      const dash = g.hip ? '6 5' : null, stroke = g.hip ? HIP : c;
+      const dash = (g.hip || g.base === 'limites') ? '6 5' : null, stroke = g.hip ? HIP : c;
       let lyr;
       if (g.villa) {
         const [lon, lat] = g.geojson.coordinates, sz = Math.min(26, 10 + Math.sqrt(n) * 2.6);
