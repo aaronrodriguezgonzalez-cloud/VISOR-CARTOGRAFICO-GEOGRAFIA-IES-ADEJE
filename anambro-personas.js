@@ -55,6 +55,7 @@
     if ((p.var || []).length) h += '<div><small>También escrito: ' + p.var.map(esc).join(', ') + '</small></div>';
     if ((p.ofi || []).length && p.certeza !== 'revisada') h += '<div><small>Oficios y cargos que dan los documentos: ' + p.ofi.map(esc).join(', ') + '</small></div>';
     if (p.nota) h += '<div class="anGpNota">' + esc(p.nota) + '</div>';
+    if (p.bio) h += '<div class="anGpNota anGpBio">' + esc(p.bio) + '</div>';
     h += '<ul class="anGpMen">' + p.m.map((m) => { const F = fu(m.f); return '<li><button type="button" class="anAcChip" ' + F[1] + '="' + esc(m.id) + '" title="Abrir en ' + F[2] + '">' + F[0] + ' ' + etiq(m) + '</button> <small>' + esc(m.fe || 's. f.') + '</small> <b>' + esc(m.r || '') + '</b><br><small>' + esc(m.res || (GP && GP.docres ? GP.docres[m.f + '|' + m.id] || '' : '')) + '</small></li>'; }).join('') + '</ul></details>';
     return h;
   }
