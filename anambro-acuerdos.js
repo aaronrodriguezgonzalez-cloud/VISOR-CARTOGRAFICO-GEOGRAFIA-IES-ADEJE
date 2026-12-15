@@ -7,7 +7,7 @@
   if (window.__anambroAcuerdos || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'acuerdos-tenerife.json?v=20261212i';
+  const URL_DATA = 'acuerdos-tenerife.json?v=20261215c';
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const SOURCE_TXT = 'Acuerdos del Cabildo de Tenerife I-VII (1497-1549), ed. E. Serra Ràfols, L. de la Rosa, M. Marrero, M. Padrón y B. Rivero, Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
@@ -70,7 +70,7 @@
     if (a.zona) h += '<button type="button" class="action anAcZonaBtn" data-ac-zona="' + esc(a.id) + '">🗺️ Ver la zona del acuerdo</button> <small>(límite aproximado)</small><br>';
     if (a.rel && a.rel.length) h += '<small>Relacionados: ' + a.rel.filter((r) => DB.byId.has(r)).map((r) => '<button type="button" class="anAcChip" data-ac-go="' + esc(r) + '">' + etiqueta(DB.byId.get(r)) + '</button>').join(' ') + '</small><br>';
     h += '<small class="anAcSrc">Fuente: ' + esc(a.fuente.cita) + ', ' + (a.tomo === 1 ? 'n.º ' : 'cabildo n.º ') + esc(a.fuente.num) + ', p. ' + a.fuente.pagina + '. ' + (a.tomo >= 6 ? 'Resumen hecho sobre la transcripción literal del acta. ' : a.tomo > 1 ? 'Resumen hecho sobre el extracto de los editores. ' : '') + pdfLink(a) + '</small>';
-    return h + '</div>';
+    return h + (window.AnPersonas ? window.AnPersonas.deDoc('ACU', a.id) : '') + '</div>';
   }
   function colA(a) { return HT().color(HT().principal(a.bloques)) || COLOR; }
   function etiqueta(a) { return a.tomo === 1 ? 'Acuerdo ' + esc(a.n) : 'T. ' + ROMANO[a.tomo] + ' · cabildo ' + esc(a.n); }

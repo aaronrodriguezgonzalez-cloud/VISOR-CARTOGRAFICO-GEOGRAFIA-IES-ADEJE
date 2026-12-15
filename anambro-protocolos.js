@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'protocolos-notariales.json?v=20261212o';
+  const URL_DATA = 'protocolos-notariales.json?v=20261215c';
   const COLOR = '#2f6f6a';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos', po: 'portugueses', ca: 'canarios', go: 'gomeros', ex: 'otros extranjeros' };
@@ -98,6 +98,7 @@
       h += '</div>';
     }
     h += '<small class="anTgSrc">Archivo Histórico Provincial de Santa Cruz de Tenerife, protocolo de ' + esc(Lb.escribano || '') + ', ' + esc(d.fol) + '. Extracto en ' + esc(Lb.obra || '') + '.' + (d.pdf ? ' <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el extracto en el PDF (pág. ' + d.pag + ') ↗</a>' : ' (pág. ' + d.pag + ' de la edición)') + '</small></div>';
+    h += window.AnPersonas ? window.AnPersonas.deDoc('PRO', d.id) : '';
     return h;
   }
   function goTo(id) {
@@ -156,7 +157,7 @@
     const box = $('protocolosPersonas'); if (!box || !DB) return;
     const q = nq(($('protocolosPQ') || {}).value || '');
     const sg = ($('protocolosPGu') || {}).checked;
-    let h = window.AnPersonas ? window.AnPersonas.html(q, sg, renderPersonas) : '';
+    let h = '<div class="anTgSec"><button type="button" class="anAcChip" data-gp-abrir="' + esc(($('protocolosPQ') || {}).value || '') + '">🔗 Buscar en «Personas en las fuentes»</button> <small>las fichas que cruzan todas las fuentes</small></div>';
     if (q) h += '<div class="anTgSec"><b>👥 Solo en las escrituras</b> <small>(índice antiguo, sin separar homónimos)</small></div>';
     if (!q) {
       const N = DB.nuevos || [];

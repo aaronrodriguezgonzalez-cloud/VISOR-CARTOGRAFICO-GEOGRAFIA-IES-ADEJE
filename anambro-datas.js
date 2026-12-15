@@ -6,7 +6,7 @@
   if (window.__anambroDatas || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'datas-tenerife.json?v=20261212a';
+  const URL_DATA = 'datas-tenerife.json?v=20261215b';
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const EDIT_KEY = 'anambroDatasEdits';
@@ -98,7 +98,7 @@
     if ((d.anot || []).length) h += '<div class="anDtSec"><b>Anotaciones posteriores</b><ul>' + d.anot.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul></div>';
     if ((d.rel || []).length) h += '<div class="anDtSec"><b>Datas relacionadas</b> ' + d.rel.map((r) => '<button type="button" class="anDtRel" data-dt-go="' + esc(r) + '">' + esc(r.replace(/^S/, '').replace(/^M/, 'V-').replace('b', ' bis')) + '</button>').join(' ') + '</div>';
     h += '<div class="anDtSrc"><small>Fuente: ' + esc(f.cita) + ', ' + (f.obra === 'moreno' ? 'doc. ' : 'data ') + esc(f.num) + ', p. ' + esc(f.pagina) + '.</small><br>' + link + '</div>';
-    return h + '</div>';
+    return h + (window.AnPersonas ? window.AnPersonas.deDoc('DAT', d.id) : '') + '</div>';
   }
 
   /* ---------- capa ---------- */

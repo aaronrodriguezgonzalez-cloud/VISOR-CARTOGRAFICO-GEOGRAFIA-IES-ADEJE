@@ -7,7 +7,7 @@
   if (window.__anambroPatrimonio || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'patrimonio-acuerdos.json?v=20261212i';
+  const URL_DATA = 'patrimonio-acuerdos.json?v=20261215c';
   const SOURCE_TXT = 'Patrimonio citado en los Acuerdos del Cabildo de Tenerife I-VII (1497-1549), Fontes Rerum Canariarum, IECan';
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fTxt = (f) => { if (!f) return 's. f.'; const [y, m, d] = f.split('-').map(Number); return d + ' de ' + MESES[m - 1] + ' de ' + y; };
@@ -29,7 +29,7 @@
     let h = '<div class="anPat"><div class="anPatHead"><b>' + esc(e.nombre) + '</b></div><div class="anPatTipo" style="border-color:' + t.color + '">' + esc(t.nombre) + '</div>';
     h += '<div class="anPatPrec p-' + e.prec + '">📍 ' + esc(P.meta.precision[e.prec]) + (e.nota ? ': ' + esc(e.nota) : '') + '</div>';
     h += '<div class="anPatCount">' + e.n + ' documento' + (e.n === 1 ? '' : 's') + ' lo cita' + (e.n === 1 ? '' : 'n') + (e.desde !== e.hasta ? ', de ' + e.desde + ' a ' + e.hasta : ', en ' + e.desde) + ':</div><div class="anPatList" data-pat="' + esc(e.id) + '"><small>Cargando las fichas…</small></div>';
-    h += '<small class="anPatSrc">Fuentes: Acuerdos del Cabildo de Tenerife I-VII (1497-1549)' + ((e.datas || []).length ? ', Datas de Tenerife (Serra Ràfols, 1978; Moreno Fuentes, 1988)' : '') + ((e.prot || []).length ? ', protocolos notariales de Juan Ruiz de Berlanga, Hernán Guerra y Alonso Gutiérrez' : '') + ', Fontes Rerum Canariarum, Instituto de Estudios Canarios. Toca un documento para abrir su ficha.</small></div>';
+    h += '<small class="anPatSrc">Fuentes: Acuerdos del Cabildo de Tenerife I-VII (1497-1549)' + ((e.datas || []).length ? ', Datas de Tenerife (Serra Ràfols, 1978; Moreno Fuentes, 1988)' : '') + ((e.prot || []).length ? ', protocolos notariales de La Laguna y Los Realejos' : '') + ((e.docs || []).length ? ', Reformación del repartimiento (1506), residencia del Adelantado (1509) y Documentos para la Historia del Arte de Tarquis y Vizcaya (1959)' : '') + ', Fontes Rerum Canariarum, Instituto de Estudios Canarios. Toca un documento para abrir su ficha.</small></div>';
     return h;
   }
   function fillList(box, e) {
@@ -38,13 +38,16 @@
     const pd = ((e.datas || []).length && D) ? D.load() : Promise.resolve(null);
     const PP = window.__anambroProtocolos;
     const pp = ((e.prot || []).length && PP) ? PP.load() : Promise.resolve(null);
-    Promise.all([pa, pd, pp]).then(([DB, DD, PD]) => {
+    const PV = window.__anambroDocumentos;
+    const pv = ((e.docs || []).length && PV) ? PV.load() : Promise.resolve(null);
+    Promise.all([pa, pd, pp, pv]).then(([DB, DD, PD, DV]) => {
       let h = '';
       const PAP = { existe: 'prueba que existía', situa: 'lo sitúa', obligacion: 'obligación de hacerlo', abasto: 'lo abastece', licencia: 'licencia o data para hacerlo', veda: 'prohibición o denuncia', pago: 'pez entregada allí', embarque: 'pez puesta o cargada allí' };
       const pap = (id) => (e.cls && e.cls[id]) ? ' <span class="anPatPap" style="display:inline-block;font-size:.78em;padding:0 .4em;border:1px solid #8a6d1d;border-radius:.6em;margin-left:.2em">' + PAP[e.cls[id]] + '</span>' : '';
       if (e.acuerdos.length) h += '<div class="anPatSub">🏛️ En los Acuerdos del Cabildo (' + e.acuerdos.length + ')</div>' + (DB ? e.acuerdos.map((id) => DB.byId.get(id)).filter(Boolean).map((a) => '<button type="button" class="anPatItem" data-ac-go="' + esc(a.id) + '"><b>' + esc(a.fechaTxt || fTxt(a.fecha)) + '</b>' + pap(a.id) + ' · ' + esc(a.resumen.length > 140 ? a.resumen.slice(0, 137) + '…' : a.resumen) + '</button>').join('') : '<small>Activa la capa de los Acuerdos para leer las fichas.</small>');
       if ((e.datas || []).length) { const by = DD ? new Map(DD.datas.map((d) => [d.id, d])) : null; h += '<div class="anPatSub">📜 En las datas del repartimiento (' + e.datas.length + ')</div>' + (by ? e.datas.map((id) => by.get(id)).filter(Boolean).map((d) => '<button type="button" class="anPatItem" data-dt-go="' + esc(d.id) + '"><b>' + esc((d.fechaTxt || '').split(/[;(]/)[0] || 's. f.') + '</b>' + pap(d.id) + ' · ' + esc((d.ben[0] ? d.ben[0].nombre + ': ' : '') + (d.resumen.length > 120 ? d.resumen.slice(0, 117) + '…' : d.resumen)) + '</button>').join('') : '<small>Activa la capa de las datas para leerlas.</small>'); }
       if ((e.prot || []).length) h += '<div class="anPatSub">✒️ En los protocolos notariales (' + e.prot.length + ')</div>' + (PD ? e.prot.map((id) => PD.byN.get(id)).filter(Boolean).map((d) => '<button type="button" class="anPatItem" data-pn-go="' + esc(d.id) + '"><b>' + esc(d.fechaTxt) + '</b>' + pap(d.id) + ' · ' + esc(d.tipo) + ': ' + esc(d.resumen.length > 120 ? d.resumen.slice(0, 117) + '…' : d.resumen) + '</button>').join('') : '<small>Activa la capa de protocolos para leerlos.</small>');
+      if ((e.docs || []).length) h += '<div class="anPatSub">⚖️ En procesos y documentos de arte (' + e.docs.length + ')</div>' + (DV ? e.docs.map((id) => DV.byN.get(id)).filter(Boolean).map((d) => '<button type="button" class="anPatItem" data-do-go="' + esc(d.id) + '"><b>' + esc(String(d.fechaTxt || '').split('.')[0]) + '</b> · ' + esc(d.tipo) + ': ' + esc(d.resumen.length > 140 ? d.resumen.slice(0, 137) + '…' : d.resumen) + '</button>').join('') : '<small>Activa la capa de procesos y otros documentos para leerlos.</small>');
       box.innerHTML = h;
     }).catch(() => { box.innerHTML = '<small>No se pudieron cargar las fichas.</small>'; });
   }

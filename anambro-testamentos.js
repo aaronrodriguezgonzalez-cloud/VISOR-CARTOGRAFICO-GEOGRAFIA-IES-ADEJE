@@ -11,7 +11,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'testamentos-guanches.json?v=20261212n';
+  const URL_DATA = 'testamentos-guanches.json?v=20261215c';
   const COLOR = '#8a4b1f';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', ca: 'canarios', go: 'gomeros', he: 'herreños', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos' };
@@ -96,6 +96,7 @@
       h += '</div>';
     }
     h += '<small class="anTgSrc">' + esc(d.ref) + '. Edición: Tabares de Nava y Santana, ' + (d.libro === 'TC' ? '<i>Testamentos de canarios, gomeros y herreños</i>, Fontes Rerum Canariarum 53 (IECan, 2018)' : '<i>Testamentos de guanches</i>, Fontes Rerum Canariarum 51 (IECan, 2017)') + (d.pag ? ', p. ' + (d.pag - 1) : '') + '. <a href="' + esc(d.pdf) + '" target="_blank" rel="noopener">Abrir el texto completo en el PDF ↗</a></small></div>';
+    h += window.AnPersonas ? window.AnPersonas.deDoc('TES', String(d.n)) : '';
     return h;
   }
   function goTo(n) {
@@ -152,7 +153,7 @@
     const box = $('testamentosPersonas'); if (!box || !DB) return;
     const q = nq(($('testamentosPQ') || {}).value || '');
     const sg = ($('testamentosPGu') || {}).checked;
-    let h = window.AnPersonas ? window.AnPersonas.html(q, sg, renderPersonas) : '';
+    let h = '<div class="anTgSec"><button type="button" class="anAcChip" data-gp-abrir="' + esc(($('testamentosPQ') || {}).value || '') + '">🔗 Buscar en «Personas en las fuentes»</button> <small>las fichas que cruzan todas las fuentes</small></div>';
     if (q) h += '<div class="anTgSec"><b>👥 Solo en los testamentos</b></div>';
     if (!q) {
       h += DB.linajes.map((g) => '<details class="anTgLin" open><summary><b>👑 ' + esc(g.t) + '</b></summary>' + (g.x ? '<small>' + esc(g.x) + '</small>' : '') + '<ul>' + g.m.map((m) => '<li><b>' + esc(m.n) + '</b>: ' + esc(m.r) + ' ' + (m.docs || []).map((n) => '<button type="button" class="anAcChip" data-tg-go="' + n + '">doc. ' + n + '</button>').join(' ') + ' ' + (m.acu || []).map((id) => '<button type="button" class="anAcChip" data-ac-go="' + esc(id) + '">🏛️ ' + esc(id) + '</button>').join(' ') + '</li>').join('') + '</ul></details>').join('');
