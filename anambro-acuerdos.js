@@ -44,7 +44,7 @@
     if (s.gente && !(a.gentes || []).includes(s.gente)) return false;
     if (y && (y < s.desde || y > s.hasta)) return false;
     if (s.municipio && !a.lugares.some((l) => (DB.lugares[l.k].municipios || []).includes(s.municipio))) return false;
-    if (s.q) { const q = normTxt(s.q); if (!normTxt([a.resumen, a.frag, a.lugares.map((l) => DB.lugares[l.k].nombre + ' ' + (l.papel || '')).join(' ')].join(' ')).includes(q)) return false; }
+    if (s.q) { const q = normTxt(s.q); if (!normTxt([a.resumen, a.frag, (a.personas || []).map((p) => p.n + ' ' + p.r).join(' '), a.lugares.map((l) => DB.lugares[l.k].nombre + ' ' + (l.papel || '')).join(' ')].join(' ')).includes(q)) return false; }
     return true;
   }
   const filtered = () => (DB ? DB.acuerdos.filter((a) => passes(a)) : []);
@@ -63,6 +63,7 @@
     if (a.ambito === 'villa') h += '<span class="anAcTag anAcVilla">asunto de la villa</span> ';
     h += '<div>' + esc(a.resumen) + '</div>';
     if (a.frag) h += a.fragLit === false ? '<div class="anAcFrag ed">«' + esc(a.frag) + '» <small>(del extracto de la edición: puede ser redacción de los editores)</small></div>' : '<div class="anAcFrag">«' + esc(a.frag) + '»' + (a.tomo > 1 ? ' <small>(texto del acta)</small>' : '') + '</div>';
+    if (a.personas && a.personas.length) h += '<div class="anAcPers"><small><b>Personas:</b> ' + a.personas.map((p) => '<b>' + esc(p.n) + '</b>' + (p.r ? ' (' + esc(p.r) + ')' : '')).join(' · ') + '</small></div>';
     if (a.nota) h += '<small>' + esc(a.nota) + '</small><br>';
     if (a.caminos) h += '<div class="anAcCam">🛤️ <b>' + (a.caminos.trata ? 'Trata de caminos' : 'Cita un camino (como referencia o lindero)') + '</b>' + (a.caminos.n.length ? ': ' + a.caminos.n.map((c) => c === 'las Carretas' ? 'camino de las Carretas' : 'camino de ' + esc(c)).join(' · ') : '') + (a.caminos.cita ? '<br><small>En el texto: «…' + esc(a.caminos.cita) + '…»</small>' : '') + '</div>';
     const otros = a.lugares.filter((l) => l.k !== lugarK);
@@ -409,6 +410,7 @@
   .anAcCam{font-size:12px;background:#fbf1e9;border-left:3px solid #a65e2e;padding:3px 6px;margin:4px 0}
   .anAcFrag{margin:5px 0;padding:5px 8px;border-left:3px solid #6a3d9a;background:#f6f2fa;font-style:italic}
   .anAcFrag.ed{font-style:normal;border-left-color:#999;background:#f4f4f4}
+  .anAcPers{margin:4px 0;padding:3px 6px;border-left:3px solid #b8860b;background:#fbf7ec}
   .anAcYr{font-weight:700;font-size:12px;margin:6px 0 1px;color:#6a3d9a}
   .anAcChip.on{background:#17324d;color:#fff;border-color:#17324d}
   #acuerdosSinLugar{max-height:340px;overflow:auto}
