@@ -12,7 +12,7 @@
     if (GP) { if (cb) cb(); return; }
     if (cb) esperan.push(cb);
     if (loading) return;
-    loading = fetch('personas-fuentes.json?v=20261215b').then((r) => r.json()).then((j) => {
+    loading = fetch('personas-fuentes.json?v=20261215e').then((r) => r.json()).then((j) => {
       byDoc = new Map(); byId = new Map();
       j.personas.forEach((p) => {
         p._q = nqp(p.n + ' ' + (p.var || []).join(' '));
@@ -30,7 +30,8 @@
   const ORIG = [['guanche', /\bguanch/], ['canario', /\bcanari[oa]/], ['gomero', /\bgomer[oa]/], ['herreño', /\berren[oa]/], ['majorero', /\bmajorer[oa]|\bde fuerteventura/], ['negro o prieto', /\bnegr[oa]|\bprieto|\bloro\b|\bmulat/], ['morisco o berberisco', /\bmorisc|\bberberisc|\bmor[oa]\b|\balarbe/], ['esclavo', /\besclav/], ['horro', /\borr[oa]s?\b|\bliberto/], ['portugués', /\bportugue/], ['genovés, italiano', /\bgenob|\bgenov|\bital|\bflorentin|\bsaones|\bmilanes|\bpiamontes/], ['flamenco, francés, otros', /\bflamen|\bfrances|\bingles|\bbretón|\baleman|\bbiscain|\bbizcain|\bcatalan|\bbalencian/]];
   const FUE = {
     ACU: ['🏛️', 'data-ac-go', 'Actas del Cabildo'], DAT: ['📜', 'data-dt-go', 'Datas'], TES: ['⚱️', 'data-tg-go', 'Testamentos'], PRO: ['✒️', 'data-pn-go', 'Protocolos'],
-    DOC: ['⚖️', 'data-do-go', 'Procesos y otros documentos']
+    DOC: ['⚖️', 'data-do-go', 'Procesos y otros documentos'],
+    CON: ['⚔️', 'data-cq-go', 'Conquista de Canarias']
   };
   const fu = (f) => FUE[f] || ['📄', 'data-x-go', f];
   const CERT = {
