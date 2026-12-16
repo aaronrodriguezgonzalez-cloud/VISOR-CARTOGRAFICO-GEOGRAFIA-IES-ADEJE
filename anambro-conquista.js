@@ -8,7 +8,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'conquista-canarias.json?v=' + (window.ANV || '20261216j');
+  const URL_DATA = 'conquista-canarias.json?v=' + (window.ANV || '20261216l');
   const COLOR = '#6b2737';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca', hip: 'hipótesis de identificación', isla: 'solo la isla' };
   let GENTES = {};
