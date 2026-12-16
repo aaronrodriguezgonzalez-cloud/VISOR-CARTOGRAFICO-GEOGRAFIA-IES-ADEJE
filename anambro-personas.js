@@ -12,7 +12,7 @@
     if (GP) { if (cb) cb(); return; }
     if (cb) esperan.push(cb);
     if (loading) return;
-    loading = fetch('personas-fuentes.json?v=' + (window.ANV || '20261216t')).then((r) => r.json()).then((j) => {
+    loading = fetch('personas-fuentes.json?v=' + (window.ANV || '20261216z')).then((r) => r.json()).then((j) => {
       byDoc = new Map(); byId = new Map();
       j.personas.forEach((p) => {
         p._q = nqp(p.n + ' ' + (p.var || []).join(' '));
@@ -54,6 +54,7 @@
     if (p.certeza !== 'revisada') h += '<small>' + esc(c[1]) + '</small>';
     if ((p.var || []).length) h += '<div><small>También escrito: ' + p.var.map(esc).join(', ') + '</small></div>';
     if ((p.ofi || []).length && p.certeza !== 'revisada') h += '<div><small>Oficios y cargos que dan los documentos: ' + p.ofi.map(esc).join(', ') + '</small></div>';
+    if (p.m.length >= 4) h += '<div><button type="button" class="anWinOpenBtn" data-rc-vida="' + esc(p.id) + '">🧭 Su vida, paso a paso en el mapa</button></div>';
     if (p.nota) h += '<div class="anGpNota">' + esc(p.nota) + '</div>';
     if (p.bio) h += '<div class="anGpNota anGpBio">' + esc(p.bio) + '</div>';
     h += '<ul class="anGpMen">' + p.m.map((m) => { const F = fu(m.f); return '<li><button type="button" class="anAcChip" ' + F[1] + '="' + esc(m.id) + '" title="Abrir en ' + F[2] + '">' + F[0] + ' ' + etiq(m) + '</button> <small>' + esc(m.fe || 's. f.') + '</small> <b>' + esc(m.r || '') + '</b><br><small>' + esc(m.res || (GP && GP.docres ? GP.docres[m.f + '|' + m.id] || '' : '')) + '</small></li>'; }).join('') + '</ul></details>';
@@ -135,5 +136,5 @@
     setTimeout(obs, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.AnPersonas = { html, load, deDoc, abrir, ficha: (id) => (byId && byId.get(id) ? ficha(byId.get(id), true) : '') };
+  window.AnPersonas = { html, load, deDoc, abrir, ficha: (id) => (byId && byId.get(id) ? ficha(byId.get(id), true) : ''), persona: (id) => byId && byId.get(id), todas: () => (GP ? GP.personas : []), docres: (k) => (GP && GP.docres ? GP.docres[k] || '' : '') };
 })();
