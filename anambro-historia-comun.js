@@ -157,7 +157,7 @@
       const hitP = (dx, dy) => pan.some((r) => !(P.right + dx < r.left || P.left + dx > r.right || P.bottom + dy < r.top || P.top + dy > r.bottom));
       const c2 = [[0, y0]].concat(pan.map((r) => [r.left - P.right - 12, y0])).filter(([dx, dy]) => P.left + dx >= 0 && !hitP(dx, dy)).sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]))[0] || [0, y0];
       if (c2[0] || c2[1]) map.panBy([-c2[0], -c2[1]], { animate: false });
-      WINS.forEach((w) => { if (w.el.hidden) return; const r = w.el.getBoundingClientRect(); if (!(P.right + c2[0] < r.left || P.left + c2[0] > r.right || P.bottom + c2[1] < r.top || P.top + c2[1] > r.bottom)) w.el.classList.add('ghost'); });
+      WINS.forEach((w) => { if (w.el.hidden || w.id === 'recorridosW') return; const r = w.el.getBoundingClientRect(); if (!(P.right + c2[0] < r.left || P.left + c2[0] > r.right || P.bottom + c2[1] < r.top || P.top + c2[1] > r.bottom)) w.el.classList.add('ghost'); });
     } catch (e) { }
   }
   function init() {
