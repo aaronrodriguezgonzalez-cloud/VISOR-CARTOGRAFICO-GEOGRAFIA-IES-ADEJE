@@ -6,7 +6,7 @@
   if (window.__anambroDatas || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'datas-tenerife.json?v=' + (window.ANV || '20261216z');
+  const URL_DATA = 'datas-tenerife.json?v=' + (window.ANV || '20261217a');
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const EDIT_KEY = 'anambroDatasEdits';
