@@ -7,7 +7,7 @@
   if (window.__anambroAcuerdos || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'acuerdos-tenerife.json?v=' + (window.ANV || '20261217a');
+  const URL_DATA = 'acuerdos-tenerife.json?v=' + (window.ANV || '20261217e');
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const SOURCE_TXT = 'Acuerdos del Cabildo de Tenerife I-VII (1497-1549), ed. E. Serra Ràfols, L. de la Rosa, M. Marrero, M. Padrón y B. Rivero, Fontes Rerum Canariarum, Instituto de Estudios Canarios · topónimos: NGBE (IGN/CNIG)';
