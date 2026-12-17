@@ -6,7 +6,7 @@
   if (window.__anambroDatas || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'datas-tenerife.json?v=' + (window.ANV || '20261217e');
+  const URL_DATA = 'datas-tenerife.json?v=' + (window.ANV || '20261217k');
   const HT = () => window.AnHist.temas;
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const EDIT_KEY = 'anambroDatasEdits';
@@ -81,7 +81,7 @@
     const link = f.url ? '<a href="' + esc(f.url) + '#page=' + f.pdf + '" target="_blank" rel="noopener">Abrir la página en la biblioteca del IECan</a>' : '<small>Enlace a la edición digital pendiente.</small>';
     const m = d.medida;
     let h = '<div class="anDtFicha">';
-    h += '<div class="anDtHead"><span class="anDtNum">Data ' + esc(f.num) + (f.obra === 'moreno' ? ' · Libro V' : '') + '</span>' + (d.hipotesis ? '<span class="anDtTag anDtHyp">Ubicación con hipótesis</span>' : '') + (d.tipoDoc ? '<span class="anDtTag anDtNoData">' + esc(d.tipoDoc) + ' · no es una data</span>' : '') + (d.geometria.tipo === 'isla' ? '<span class="anDtTag">sin lugar concreto</span>' : '') + '</div>';
+    h += '<div class="anDtHead"><span class="anDtNum">' + (f.obra === 'moreno92' ? 'Libro 1.º por testimonio · p. ' + esc(f.pagina) : 'Data ' + esc(f.num) + (f.obra === 'moreno' ? ' · Libro V' : '')) + '</span>' + (d.hipotesis ? '<span class="anDtTag anDtHyp">Ubicación con hipótesis</span>' : '') + (d.tipoDoc ? '<span class="anDtTag anDtNoData">' + esc(d.tipoDoc) + ' · no es una data</span>' : '') + (d.geometria.tipo === 'isla' ? '<span class="anDtTag">sin lugar concreto</span>' : '') + '</div>';
     h += '<div class="anDtFecha">📅 ' + esc(d.fechaTxt || 's. f.') + '</div>';
     if ((d.subtemas || []).length || (d.bloques || []).length) h += '<div class="anDtTemas">' + HT().chipsHTML(d.subtemas, d.bloques) + '</div>';
     h += '<div class="anDtSec"><b>Quién recibe</b><br>' + (d.ben || []).map(benHTML).join('<hr class="anDtHr">') + '</div>';
@@ -96,8 +96,9 @@
     h += '<small>Área dibujada: ' + esc(d.geometria.tipo === 'isla' ? 'toda la isla (no se sabe dónde)' : d.geometria.tipo) + ' · precisión ' + esc(d.geometria.precision) + (d._editada ? ' · <b>editada</b>' : '') + ' · municipios actuales: ' + esc((d.municipios || []).join(', ')) + '</small></div>';
     if ((d.huella || []).length || (d.paisaje || []).length) h += '<div class="anDtSec"><b>Huella guanche y paisaje</b><br>' + esc([...(d.huella || []), ...(d.paisaje || [])].join(' · ')) + '</div>';
     if ((d.anot || []).length) h += '<div class="anDtSec"><b>Anotaciones posteriores</b><ul>' + d.anot.map((a) => '<li>' + esc(a) + '</li>').join('') + '</ul></div>';
-    if ((d.rel || []).length) h += '<div class="anDtSec"><b>Datas relacionadas</b> ' + d.rel.map((r) => '<button type="button" class="anDtRel" data-dt-go="' + esc(r) + '">' + esc(r.replace(/^S/, '').replace(/^M/, 'V-').replace('b', ' bis')) + '</button>').join(' ') + '</div>';
-    h += '<div class="anDtSrc"><small>Fuente: ' + esc(f.cita) + ', ' + (f.obra === 'moreno' ? 'doc. ' : 'data ') + esc(f.num) + ', p. ' + esc(f.pagina) + '.</small><br>' + link + '</div>';
+    if ((d.rel || []).length) h += '<div class="anDtSec"><b>Datas relacionadas</b> ' + d.rel.map((r) => '<button type="button" class="anDtRel" data-dt-go="' + esc(r) + '">' + esc(/^MT/.test(r) ? 'testimonio ' + r.slice(2) : r.replace(/^S/, '').replace(/^M/, 'V-').replace('b', ' bis')) + '</button>').join(' ') + '</div>';
+    h += '<div class="anDtSrc"><small>Fuente: ' + esc(f.cita) + ', ' + (f.obra === 'moreno92' ? 'asiento ' + esc(f.num) + ' (página y orden en ella)' : (f.obra === 'moreno' ? 'doc. ' : 'data ') + esc(f.num)) + ', p. ' + esc(f.pagina) + '.</small><br>' + link +
+      ((d.copias || []).length ? '<div class="anDtCopias"><small><b>Copia por testimonio:</b> ' + d.copias.map((c) => esc(c.cita) + ', p. ' + esc(c.pagina) + (c.nota ? ' (' + esc(c.nota) + ')' : '') + ' · <a href="' + esc(c.url) + '#page=' + esc(c.pdf) + '" target="_blank" rel="noopener">abrir la página en la biblioteca del IECan</a>').join('<br>') + '</small></div>' : '') + '</div>';
     return h + (window.AnPersonas ? window.AnPersonas.deDoc('DAT', d.id) : '') + '</div>';
   }
 
