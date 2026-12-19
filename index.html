@@ -658,6 +658,32 @@
 <div data-anwin="documentosGrafico" data-anwin-group="documentos" data-anwin-title="📊 ¿Qué documentos hay?" data-anwin-btn="📊 Gráfico" data-anwin-w="420" data-anwin-h="560" data-anwin-x="245" data-anwin-y="220" hidden><div id="documentosChart"><small>Activa la capa para ver el gráfico.</small></div></div>
 <div data-anwin="documentosFicha" data-anwin-group="documentos" data-anwin-title="⚖️ Ficha del documento" data-anwin-nobtn data-anwin-auto="documentosDetalle" data-anwin-w="420" data-anwin-h="480" data-anwin-x="590" data-anwin-y="180" hidden><div id="documentosDetalle" hidden></div></div>
 </div></details>
+<details class="layerSubcategory" id="madozBlock"><summary>📚 Canarias según Madoz</summary>
+<label><input id="madozCheck" type="checkbox"/> <b>Canarias según Madoz</b> <small>(1845–1850)</small></label>
+<div class="layerSubBlock">
+<small>Referencia: mediados del siglo XIX. Edición original 1845–1850; las cifras pueden corresponder a años anteriores. Puntos ámbar: correspondencias propuestas. Puntos morados: referencias aproximadas. Puntos azules: sede o punto representativo de un ámbito descrito (no límites). Círculo gris discontinuo: sede de referencia, no emplazamiento del lugar. Ámbitos: jurisdicciones actuales de referencia, no límites históricos.</small>
+<div class="anWinBtnsGrid" data-anwin-btns="madoz"></div>
+<small id="madozStatus"></small>
+<small>Obra derivada de NGBE CC-BY 4.0 ign.es</small>
+<div data-anwin="madozBuscar" data-anwin-group="madoz" data-anwin-title="📚 Canarias según Madoz · fichas" data-anwin-btn="🔎 Buscar fichas" data-anwin-w="390" data-anwin-h="540" data-anwin-x="205" data-anwin-y="180" hidden>
+<small>Inventario provisional de entradas canarias. Cada ficha incluye texto por apartados, cifras documentales y enlace a la página original.</small>
+<div id="madozFilters">
+<input type="search" id="madozQ" placeholder="Topónimo o palabra…" style="grid-column:1/3"/>
+<button id="madozFull" type="button" class="action" style="grid-column:1/3">Buscar también en el OCR</button>
+<small id="madozTextStatus" style="grid-column:1/3"></small>
+<select id="madozIsla"><option value="">Todas las islas</option><option value="?">Isla sin determinar</option></select>
+<select id="madozTipo"><option value="">Todos los tipos</option></select>
+<select id="madozTomo"><option value="">Todos los tomos</option></select>
+<label><input id="madozGeo" type="checkbox"/> Solo localizaciones propuestas (sin referencias territoriales)</label>
+<label style="grid-column:1/3"><input id="madozAmbitos" type="checkbox" checked/> Mostrar referencias territoriales sin punto identificado</label>
+</div>
+<small id="madozCount"></small>
+<div class="row"><button id="madozPrev" class="action" type="button">Anterior</button><small id="madozPage"></small><button id="madozNext" class="action" type="button">Siguiente</button></div>
+<div id="madozList"></div>
+</div>
+<div data-anwin="madozFicha" data-anwin-group="madoz" data-anwin-title="📖 Canarias según Madoz · ficha" data-anwin-nobtn data-anwin-w="440" data-anwin-h="540" data-anwin-x="590" data-anwin-y="180" hidden><div id="madozDetalle"></div></div>
+</div></details>
+
 <details class="layerSubcategory" id="patrimonioBlock"><summary>🏰 Patrimonio en las fuentes</summary>
 <label><input id="patrimonioCheck" type="checkbox"/> <b>Patrimonio citado en los documentos</b> <small>(1497-1707)</small></label>
 <div class="layerSubBlock">
@@ -1807,6 +1833,7 @@ function toggleLegend(){
 <script src="anambro-testamentos.js?v=20261217k"></script>
 <script src="anambro-protocolos.js?v=20261217k"></script>
 <script src="anambro-documentos.js?v=20261217k"></script>
+<script src="anambro-madoz.js?v=20261219d"></script>
 <script src="anambro-conquista.js?v=20261217k"></script>
 <script src="anambro-patrimonio.js?v=20261217k"></script>
 <script src="anambro-glosario.js?v=20261217k"></script>
