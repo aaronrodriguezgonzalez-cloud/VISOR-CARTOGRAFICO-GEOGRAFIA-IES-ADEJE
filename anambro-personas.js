@@ -12,7 +12,7 @@
     if (GP) { if (cb) cb(); return; }
     if (cb) esperan.push(cb);
     if (loading) return;
-    loading = fetch('personas-fuentes.json?v=' + (window.ANV || '20261222j')).then((r) => r.json()).then((j) => {
+    loading = fetch('personas-fuentes.json?v=' + (window.ANV || '20261222l')).then((r) => r.json()).then((j) => {
       byDoc = new Map(); byId = new Map();
       j.personas.forEach((p) => {
         p._q = nqp(p.n + ' ' + (p.var || []).join(' '));
