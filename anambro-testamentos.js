@@ -11,7 +11,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'testamentos-guanches.json?v=' + (window.ANV || '20261217k');
+  const URL_DATA = 'testamentos-guanches.json?v=' + (window.ANV || '20261222c');
   const COLOR = '#8a4b1f';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', ca: 'canarios', go: 'gomeros', he: 'herreños', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos' };
