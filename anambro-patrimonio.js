@@ -7,7 +7,7 @@
   if (window.__anambroPatrimonio || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_DATA = 'patrimonio-acuerdos.json?v=' + (window.ANV || '20261222e');
+  const URL_DATA = 'patrimonio-acuerdos.json?v=' + (window.ANV || '20261222g');
   const SOURCE_TXT = 'Patrimonio citado en los Acuerdos del Cabildo de Tenerife I-VII (1497-1549), Fontes Rerum Canariarum, IECan';
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const fTxt = (f) => { if (!f) return 's. f.'; const [y, m, d] = f.split('-').map(Number); return d + ' de ' + MESES[m - 1] + ' de ' + y; };
