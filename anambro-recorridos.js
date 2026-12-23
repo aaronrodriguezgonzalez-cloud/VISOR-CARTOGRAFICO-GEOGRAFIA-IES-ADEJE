@@ -8,7 +8,7 @@
   window.__anambroRecorridos = true;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const V = window.ANV || '20261223v';
+  const V = window.ANV || '20261223z';
   const W = (f, ...a) => { try { if (window.AnWin) return window.AnWin[f](...a); } catch (e) { } };
   const FU = { ACU: ['🏛️', 'data-ac-go', 'Acta del Cabildo'], DAT: ['📜', 'data-dt-go', 'Data'], PRO: ['✒️', 'data-pn-go', 'Escritura'], TES: ['⚱️', 'data-tg-go', 'Testamento'], DOC: ['⚖️', 'data-do-go', 'Proceso o documento'], CON: ['⚔️', 'data-cq-go', 'Crónica'] };
   const srcOf = (id) => /^A\d/.test(id) ? 'ACU' : /^(S|M|MT)\d/.test(id) ? 'DAT' : /^\d+$/.test(id) ? 'TES' : /^(ART|REF|RES)-/.test(id) ? 'DOC' : /^(LCA|LCB|LCG|VAL|FRU)-/.test(id) ? 'CON' : 'PRO';
