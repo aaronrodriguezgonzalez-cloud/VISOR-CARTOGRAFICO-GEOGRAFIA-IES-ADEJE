@@ -1,0 +1,162 @@
+{
+ "version": "2026-12-24",
+ "descripcion": "Correcciones de la auditoría de las fichas de Madoz (Claude), aplicadas sobre data/madoz al cargar. Cada corrección explica en 'motivo_georreferencia' qué se cambió y por qué.",
+ "fichas": {
+  "MAD-03-0016-P52373": {
+   "isla": "Gran Canaria",
+   "isla_documental": "Gran Canaria",
+   "municipio_actual_ign": "Las Palmas de Gran Canaria",
+   "coordenadas": [
+    -15.4415,
+    28.1365
+   ],
+   "precision_punto": "aproximada",
+   "georreferencia_estado": "punto aproximado · corregido en auditoría",
+   "ngbe_propuesta": null,
+   "motivo_georreferencia": "Corregido en la auditoría: el artículo describe el puerto del Arrecife de Gran Canaria (partido de Las Palmas), «al S. de la Isleta», separado del puerto de la Luz por el istmo de Guanarteme; es decir, la bahía de Las Canteras, al abrigo de la barra. La ficha lo situaba por error en Arrecife de Lanzarote, que tiene sus propias fichas. Punto aproximado en la bahía."
+  },
+  "MAD-11-0528-03074": {
+   "isla": "Lanzarote",
+   "isla_documental": "Lanzarote",
+   "municipio_actual_ign": null,
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz describe un cráter de Lanzarote, media legua al E. de Timanfaya y un cuarto al N. de la montaña de Santa Catalina, entre los volcanes de 1730. La ficha lo había situado en la Montaña de las Piedras de Las Cañadas (Tenerife) solo por coincidencia de nombre. Queda pendiente de identificar en el campo de volcanes de Timanfaya."
+  },
+  "MAD-12-0741-03963": {
+   "municipio_actual_ign": "Barlovento",
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este pago en el término de Barlovento; la ficha lo había llevado a Los Pedregales de El Paso solo por el nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Barlovento."
+  },
+  "MAD-04-0358-02164": {
+   "municipio_actual_ign": "Arona",
+   "motivo_georreferencia": "Revisado en la auditoría: Madoz describe un barranco que baja de las «bocas de Huce» y desemboca en la ensenada junto a la punta de Rasca; el punto propuesto (Barranco de Bisechi) cae en Arona, no en Adeje como indicaba la ficha."
+  },
+  "MAD-07-0287-01879": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Agüimes; la ficha lo había llevado a Las Cumbres (Valleseco) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Agüimes."
+  },
+  "MAD-09-0201-00809": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Garachico; la ficha lo había llevado a La Higuera (Granadilla de Abona) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Garachico."
+  },
+  "MAD-10-0020-00150": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Moya; la ficha lo había llevado a La Ladera (La Aldea de San Nicolás) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Moya."
+  },
+  "MAD-11-0471-02756": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Tejeda; la ficha lo había llevado a El Molino (Santa Brígida) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Tejeda."
+  },
+  "MAD-11-0586-03471": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de El Sauzal; la ficha lo había llevado a El Moral (Santa Cruz de Tenerife) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de El Sauzal."
+  },
+  "MAD-12-0586-02844": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Los Silos; la ficha lo había llevado a La Palma (Candelaria) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Los Silos."
+  },
+  "MAD-13-0260-01942": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Puntagorda; la ficha lo había llevado a El Pueblo (Villa de Mazo) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Puntagorda."
+  },
+  "MAD-13-0440-04068": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Moya; la ficha lo había llevado a El Reventón (Santa Brígida) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Moya."
+  },
+  "MAD-07-0277-01807": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Guía; la ficha lo había llevado a Cuevas del Monte (Las Palmas de Gran Canaria) solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Guía."
+  },
+  "MAD-15-0185-01197": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de La Oliva; la ficha lo había llevado a Tuineje, que tenía jurisdicción propia solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de La Oliva."
+  },
+  "MAD-01-0189-01265": {
+   "coordenadas": null,
+   "precision_punto": null,
+   "ngbe_propuesta": null,
+   "municipio_actual_ign": null,
+   "georreferencia_estado": "emplazamiento pendiente",
+   "motivo_georreferencia": "Corregido en la auditoría: Madoz sitúa este lugar en el término de Vallehermoso; la ficha lo había llevado a Alajeró, que tenía jurisdicción propia solo por coincidencia de nombre, contra la jurisdicción que da el texto. Queda pendiente de identificar dentro de Vallehermoso."
+  },
+  "MAD-08-0200-01681": {
+   "isla": "El Hierro",
+   "isla_documental": "El Hierro",
+   "municipio_actual_ign": "Frontera",
+   "coordenadas": [
+    -18.0105,
+    27.7535
+   ],
+   "precision_punto": "aproximada",
+   "ngbe_propuesta": null,
+   "georreferencia_estado": "punto aproximado · corregido en auditoría",
+   "motivo_georreferencia": "Corregido en la auditoría: el impreso dice «isla de la Gomera», pero da el término jurisdiccional de Valverde, que entonces abarcaba todo El Hierro; se trata del pueblo de La Frontera (El Golfo, El Hierro), no de La Frontera de Valle Gran Rey. Se sigue el mismo criterio que en las demás fichas herreñas que Madoz atribuye por error a La Gomera. Punto aproximado en el casco de Frontera."
+  },
+  "MAD-16-0445-V24YUCOMALPAIS": {
+   "coordenadas": [
+    -13.6575,
+    29.053
+   ],
+   "precision_punto": "aproximada",
+   "municipio_actual_ign": "Tinajo",
+   "georreferencia_estado": "punto aproximado · corregido en auditoría",
+   "motivo_georreferencia": "Situado en la auditoría a partir del propio texto: el malpaís está «a 1/2 milla en dirección O.» de la aldea de Yuco (Tinajo). Punto aproximado; representa el ámbito, no un lugar exacto."
+  },
+  "MAD-13-0315-02422": {
+   "coordenadas": [
+    -13.669,
+    29.024
+   ],
+   "precision_punto": "aproximada",
+   "municipio_actual_ign": "Tinajo",
+   "georreferencia_estado": "punto aproximado · conjetura de auditoría",
+   "motivo_georreferencia": "Conjetura de la auditoría: el artículo describe alquerías sepultadas por las erupciones de 1730 y menciona Iguaden, en la jurisdicción de Tinajo; el topónimo La Quemada se conserva en Tinajo, al borde de los volcanes. Es una hipótesis por pervivencia del nombre, no una identificación documental."
+  }
+ }
+}
