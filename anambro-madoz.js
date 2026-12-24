@@ -5,7 +5,7 @@
   if (window.__anambroMadoz || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = id => document.getElementById(id);
   if (!$('madozCheck')) return;
-  const root = 'data/madoz/', version = '?v=20261224p';
+  const root = 'data/madoz/', version = '?v=20261224z';
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,' ').trim();
   const element = (tag, text, parent) => { const e=document.createElement(tag); if(text!=null)e.textContent=text; if(parent)parent.appendChild(e); return e; };
   const button = (parent, label, fn) => {const e=element('button',label,parent);e.type='button';e.className='action';e.addEventListener('click',fn);return e;};
