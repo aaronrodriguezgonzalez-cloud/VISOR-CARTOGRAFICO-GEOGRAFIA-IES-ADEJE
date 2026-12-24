@@ -5,7 +5,7 @@
   if (window.__anambroMadoz || typeof L === 'undefined' || typeof map === 'undefined') return;
   const $ = id => document.getElementById(id);
   if (!$('madozCheck')) return;
-  const root = 'data/madoz/', version = '?v=20261220b';
+  const root = 'data/madoz/', version = '?v=20261224i';
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,' ').trim();
   const element = (tag, text, parent) => { const e=document.createElement(tag); if(text!=null)e.textContent=text; if(parent)parent.appendChild(e); return e; };
   const button = (parent, label, fn) => {const e=element('button',label,parent);e.type='button';e.className='action';e.addEventListener('click',fn);return e;};
@@ -28,12 +28,16 @@
   let index, pending, page=0, layer, scopeLayer, scopeSelected, scopeDB, scopePromise, selected=0, criteria=0, textMatches=null, renderGeneration=0;
   const volumes = new Map(), markers = new Map();
   function volume(n) {
-    if(!volumes.has(n))volumes.set(n,get('tomo-'+String(n).padStart(2,'0')+'.json').catch(err=>{volumes.delete(n);throw err;}));
+    if(!volumes.has(n))volumes.set(n,Promise.all([get('tomo-'+String(n).padStart(2,'0')+'.json'),auditLoad()]).then(([v,a])=>applyAudit(v,a)).catch(err=>{volumes.delete(n);throw err;}));
     return volumes.get(n);
   }
+  let audit=null;
+  const auditLoad=()=>audit||(audit=fetch('madoz-auditoria.json'+version).then(r=>r.ok?r.json():{}).catch(()=>({})));
+  const applyAudit=(rows,a)=>{for(const r of rows){const p=a&&a.fichas&&a.fichas[r.id];if(p)Object.assign(r,p);}return rows;};
   async function load() {
     if(index)return index;
-    if(!pending)pending=get('indice.json').then(db=>{
+    if(!pending)pending=Promise.all([get('indice.json'),auditLoad()]).then(([db,a])=>{
+      applyAudit(db.fichas,a);
       index=db;
       const opts=(id,key)=> [...new Set(db.fichas.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(v=>{const o=element('option',v,$(id));o.value=v;});
       opts('madozIsla','isla');opts('madozTipo','categoria_madoz');
