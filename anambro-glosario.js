@@ -6,7 +6,7 @@
   if (window.__anambroGlosario) return; window.__anambroGlosario = true;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const URL_G = 'glosario.json?v=' + (window.ANV || '20261224i');
+  const URL_G = 'glosario.json?v=' + (window.ANV || '20261224k');
   const CONT = '.leaflet-popup-content, #acuerdosDetalle, #conquistaDetalle, #documentosDetalle, #protocolosDetalle, #testamentosDetalle, #personasLista';
   const SKIP = 'a, button, input, select, textarea, summary, script, style, .anGl, .anGlTip, label, h1, h2, .anHtChip, .anAcTemas, .anDtTemas, .anAcTag';
   let DB = null, RX = null, FORM = new Map(), busy = false, tip = null;
