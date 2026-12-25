@@ -12,7 +12,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = (f, ...a) => { try { if (window.AnWin) window.AnWin[f](...a); } catch (e) { } };
   const HT = () => window.AnHist && window.AnHist.temas;
-  const URL_DATA = 'protocolos-notariales.json?v=' + (window.ANV || '20261224z');
+  const URL_DATA = 'protocolos-notariales.json.gz?v=' + (window.ANV || '20261224z');
   const COLOR = '#2f6f6a';
   const PREC = { exacta: 'ubicación conocida', aprox: 'ubicación aproximada', pueblo: 'solo el pueblo o la comarca' };
   const GENTES = { gu: 'guanches', mu: 'mujeres', es: 'esclavos y horros', ne: 'negros y prietos', mo: 'moriscos', po: 'portugueses', ca: 'canarios', go: 'gomeros', ex: 'otros extranjeros' };
@@ -25,7 +25,7 @@
   function load() {
     if (DB) return Promise.resolve(DB);
     if (loading) return loading;
-    loading = fetch(URL_DATA).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((j) => {
+    loading = window.anJSON(URL_DATA).then((j) => {
       j.byN = new Map(j.docs.map((d) => [d.id, d])); j.libro = new Map(j.meta.libros.map((l) => [l.id, l]));
       j.docs.forEach((d) => { d._q = (d.tipo + ' ' + d.resumen + ' ' + d.caminos.join(' ') + ' ' + d.personas.map((p) => p.n + ' ' + p.r).join(' ') + ' ' + d.lugares.map((l) => l.n).join(' ')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); });
       return (DB = j);

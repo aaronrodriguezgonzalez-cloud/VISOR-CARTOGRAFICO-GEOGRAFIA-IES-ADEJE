@@ -8,7 +8,7 @@
   window.__anambroCapas = true;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const V = window.ANV || '20261225d';
+  const V = window.ANV || '20261225e';
   const FU = { ACU: ['🏛️', 'data-ac-go', 'Actas del Cabildo'], DAT: ['📜', 'data-dt-go', 'Datas'], PRO: ['✒️', 'data-pn-go', 'Escrituras'], TES: ['⚱️', 'data-tg-go', 'Testamentos'], DOC: ['⚖️', 'data-do-go', 'Procesos y documentos'], CON: ['⚔️', 'data-cq-go', 'Crónicas'], FV: ['🏜️', 'data-fv-go', 'Actas de Fuerteventura'] };
   const nn = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const num = (x) => Math.round(x).toLocaleString('es-ES');
