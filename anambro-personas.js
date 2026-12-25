@@ -31,7 +31,8 @@
   const FUE = {
     ACU: ['🏛️', 'data-ac-go', 'Actas del Cabildo'], DAT: ['📜', 'data-dt-go', 'Datas'], TES: ['⚱️', 'data-tg-go', 'Testamentos'], PRO: ['✒️', 'data-pn-go', 'Protocolos'],
     DOC: ['⚖️', 'data-do-go', 'Procesos y otros documentos'],
-    CON: ['⚔️', 'data-cq-go', 'Conquista de Canarias']
+    CON: ['⚔️', 'data-cq-go', 'Conquista de Canarias'],
+    FV: ['🏜️', 'data-fv-go', 'Acuerdos del Cabildo de Fuerteventura']
   };
   const fu = (f) => FUE[f] || ['📄', 'data-x-go', f];
   const CERT = {
@@ -76,7 +77,7 @@
   }
 
   /* ---------- ventana propia ---------- */
-  const st = { q: '', fuente: '', cert: '', ori: '', ofi: '', desde: 1490, hasta: 1700, varias: false, foco: '' };
+  const st = { q: '', fuente: '', cert: '', ori: '', ofi: '', desde: 1490, hasta: 1800, varias: false, foco: '' };
   let ctrls = false;
   function initControls() {
     if (ctrls || !GP || !$('personasLista')) return; ctrls = true;
